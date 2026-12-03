@@ -195,11 +195,7 @@ initPortfolioPage();
   var artist=el("a","","Kevin MacLeod"),license=el("a","","CC BY 4.0");
   artist.target=license.target="_blank";artist.rel=license.rel="noopener noreferrer";license.href="https://creativecommons.org/licenses/by/4.0/";
   credits.append(artist,document.createTextNode(" · "),license);
-  var detail=el("div","music-extra");
-  var volumeLabel=el("label","",t("Lautstärke","Volume"));
-  var volume=el("input");volume.type="range";volume.min="0";volume.max="1";volume.step=".05";volume.value=".25";volume.id="background-volume";volumeLabel.htmlFor=volume.id;
-  detail.append(volumeLabel,volume);
-  panel.append(heading,title,controls,detail,status,credits,notice);document.body.appendChild(panel);
+  panel.append(heading,title,controls,status,credits,notice);document.body.appendChild(panel);
   function render(){
     var track=tracks[index];title.textContent=track.title+" · "+(index+1)+"/"+tracks.length;
     artist.href="https://incompetech.com/music/royalty-free/index.html?isrc="+track.isrc;
@@ -214,7 +210,7 @@ initPortfolioPage();
   }
   function start(){
     stop();var token=++request;var track=tracks[index];active=true;render();status.textContent=t("Titel wird geladen …","Loading track …");
-    var player=new Audio();audio=player;player.preload="none";player.volume=Number(volume.value);
+    var player=new Audio();audio=player;player.preload="none";player.volume=.25;
     var file=track.file.replace(/ /g,"_");
     player.src="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file);
     function fail(){if(token!==request)return;stop();status.textContent=t("Titel konnte nicht geladen werden. Erneut versuchen oder weiterspringen.","Track unavailable. Try again or skip.");}
@@ -226,7 +222,6 @@ initPortfolioPage();
   function skip(delta){var wasActive=active;index=(index+delta+tracks.length)%tracks.length;if(wasActive)start();else render();}
   play.addEventListener("click",function(){if(active)stop();else start();});
   next.addEventListener("click",function(){skip(1);});prev.addEventListener("click",function(){skip(-1);});
-  volume.addEventListener("input",function(){if(audio)audio.volume=Number(volume.value);});
   document.addEventListener("portfolio:pagechange",function(){
     en=document.documentElement.lang==="en";
     panel.setAttribute("aria-label",t("Optionale Hintergrundmusik","Optional background music"));
@@ -234,7 +229,7 @@ initPortfolioPage();
     notice.textContent=t("Wiedergabe über Wikimedia Commons erst nach deinem Klick.","Streams from Wikimedia Commons only after you click.");
     prev.setAttribute("aria-label",t("Vorheriger Titel","Previous track"));next.setAttribute("aria-label",t("Nächster Titel","Next track"));
     prev.title=prev.getAttribute("aria-label");next.title=next.getAttribute("aria-label");
-    volumeLabel.textContent=t("Lautstärke","Volume");render();
+    render();
   });
   document.addEventListener("visibilitychange",function(){if(document.hidden&&active)stop();});
   window.addEventListener("pagehide",stop);
