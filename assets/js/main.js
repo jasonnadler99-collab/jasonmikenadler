@@ -191,3 +191,14 @@ var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hid
   var nav=document.querySelector(".main-nav ul");
   if(nav&&!nav.querySelector('a[href="portfolio.html"]')){var li=document.createElement("li"),a=document.createElement("a");a.href="portfolio.html";a.textContent="Portfolio";li.appendChild(a);nav.appendChild(li);}
 })();
+
+(function(){
+ var form=document.getElementById("contact-draft");
+ if(form){form.hidden=false;form.addEventListener("submit",function(e){e.preventDefault();var subject=document.getElementById("draft-subject").value,message=document.getElementById("draft-message").value;window.location.href="mailto:jasonmikenadler@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);});}
+ var lang=document.documentElement.lang;
+ if(lang==="de"&&navigator.language&&navigator.language.toLowerCase().startsWith("en")&&document.querySelector(".hero")){
+   var banner=document.createElement("p");banner.className="wrap language-hint";banner.lang="en";banner.appendChild(document.createTextNode("Prefer English? "));
+   var link=document.createElement("a");link.href="en/index.html";link.textContent="Open the English website";banner.appendChild(link);
+   var main=document.querySelector("main");main.insertBefore(banner,main.firstChild);
+ }
+})();
