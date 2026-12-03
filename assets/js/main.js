@@ -159,7 +159,7 @@ var hint=document.createElement("span");hint.className="ambient-hint";hint.textC
 var track=document.createElement("span");track.className="music-track";track.setAttribute("aria-live","polite");
 var buttons=document.createElement("div");buttons.className="music-controls";
 var play=document.createElement("button");play.type="button";play.className="ambient-toggle";
-var next=document.createElement("button");next.type="button";next.className="tool-btn music-next";next.textContent="⏭";next.title=t("Nächster Song","Next track");next.setAttribute("aria-label",next.title);
+var next=document.createElement("button");next.type="button";next.className="tool-btn music-next";next.textContent=t("⏭ Weiter","⏭ Next");next.title=t("Nächster Song","Next track");next.setAttribute("aria-label",next.title);
 var status=document.createElement("span");status.className="music-status";status.setAttribute("role","status");
 var credit=document.createElement("a");credit.href=new URL("assets/music/CREDITS.md",root).href;credit.className="music-credit";credit.textContent="AERIS MUSIC · CC0";
 function render(){track.textContent=tracks[index].title+" · "+tracks[index].style+" ("+(index+1)+"/"+tracks.length+")";play.textContent=(playing||pending)?t("Musik ausschalten","Turn music off"):t("Hintergrundmusik einschalten","Turn background music on");play.setAttribute("aria-pressed",String(playing));}
