@@ -168,23 +168,23 @@ var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hid
 
 }
 initPortfolioPage();
-/* Optional music player. Recordings: Kevin MacLeod, CC BY 4.0, unchanged. */
+/* Optional music player. Local recordings: AERIS MUSIC, CC0 1.0. */
 (function(){
   "use strict";
   var en=document.documentElement.lang==="en",t=function(de,eng){return en?eng:de;};
   var tracks=[
-    {title:"Clear Air",file:"Clear Air (ISRC USUAN1100626).mp3",isrc:"USUAN1100626",genre:["Akustik · Gitarre & Klavier","Acoustic · guitar & piano"]},
-    {title:"Sunshine",file:"Sunshine (ISRC USUAN1100517).mp3",isrc:"USUAN1100517",genre:["Entspannter Pop","Relaxed pop"]},
-    {title:"Somewhere Sunny (ver 2)",file:"Somewhere Sunny (ver 2) (ISRC USUAN1100567).mp3",isrc:"USUAN1100567",genre:["Akustisches Gitarrenduo","Acoustic guitar duo"]},
-    {title:"Chill Wave",file:"Chill Wave (ISRC USUAN1600048).mp3",isrc:"USUAN1600048",genre:["Chillwave · Groove","Chillwave · Groove"]}
+    {title:"Evergreen (Open Road)",file:"evergreen-open-road.mp3",genre:["Entspannter Pop","Mellow pop"]},
+    {title:"Bedroom Window (Outlands)",file:"bedroom-window-outlands.mp3",genre:["Lo-fi","Lo-fi"]},
+    {title:"Quiet Room",file:"quiet-room.mp3",genre:["Ambient","Ambient"]}
   ];
+  var root=document.currentScript?new URL("../../",document.currentScript.src):new URL("/jasonmikenadler/",location.origin);
   var index=0,active=false,audio=null,request=0;
   var panel=document.createElement("aside");panel.className="ambient-panel music-player";panel.setAttribute("aria-label",t("Optionale Hintergrundmusik","Optional background music"));
   function el(tag,cls,content){var node=document.createElement(tag);node.className=cls||"";node.textContent=content||"";return node;}
   var heading=el("strong","music-heading",t("Musik zum Entspannen","Music to relax to"));
   var title=el("span","music-title");
   var status=el("span","ambient-hint");status.setAttribute("role","status");
-  var notice=el("span","music-notice",t("Wiedergabe über Wikimedia Commons erst nach deinem Klick.","Streams from Wikimedia Commons only after you click."));
+  var notice=el("span","music-notice",t("Frei nutzbare Musik · startet erst nach deinem Klick.","Free-to-use music · starts only after you click."));
   var controls=el("div","music-controls");
   var prev=el("button","tool-btn music-skip","‹"),next=el("button","tool-btn music-skip","›"),play=el("button","ambient-toggle");
   [prev,next,play].forEach(function(b){b.type="button";});
@@ -192,13 +192,13 @@ initPortfolioPage();
   prev.title=prev.getAttribute("aria-label");next.title=next.getAttribute("aria-label");
   controls.append(prev,play,next);
   var credits=el("div","music-credits");
-  var artist=el("a","","Kevin MacLeod"),license=el("a","","CC BY 4.0");
-  artist.target=license.target="_blank";artist.rel=license.rel="noopener noreferrer";license.href="https://creativecommons.org/licenses/by/4.0/";
+  var artist=el("a","","AERIS MUSIC"),license=el("a","","CC0 1.0");
+  artist.target=license.target="_blank";artist.rel=license.rel="noopener noreferrer";license.href="https://creativecommons.org/publicdomain/zero/1.0/";
   credits.append(artist,document.createTextNode(" · "),license);
   panel.append(heading,title,controls,status,credits,notice);document.body.appendChild(panel);
   function render(){
     var track=tracks[index];title.textContent=track.title+" · "+(index+1)+"/"+tracks.length;
-    artist.href="https://incompetech.com/music/royalty-free/index.html?isrc="+track.isrc;
+    artist.href=new URL("assets/music/CREDITS.md",root).href;
     play.textContent=active?t("Musik aus","Music off"):t("Musik einschalten","Play music");
     play.setAttribute("aria-pressed",String(active));play.setAttribute("aria-label",active?t("Hintergrundmusik ausschalten","Turn background music off"):t("Hintergrundmusik einschalten","Turn background music on"));
     status.textContent=track.genre[en?1:0];
@@ -211,8 +211,7 @@ initPortfolioPage();
   function start(){
     stop();var token=++request;var track=tracks[index];active=true;render();status.textContent=t("Titel wird geladen …","Loading track …");
     var player=new Audio();audio=player;player.preload="none";player.volume=.25;
-    var file=track.file.replace(/ /g,"_");
-    player.src="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file);
+    player.src=new URL("assets/music/"+track.file,root).href;
     function fail(){if(token!==request)return;stop();status.textContent=t("Titel konnte nicht geladen werden. Erneut versuchen oder weiterspringen.","Track unavailable. Try again or skip.");}
     player.addEventListener("playing",function(){if(token===request)render();});
     player.addEventListener("error",fail);
@@ -226,7 +225,7 @@ initPortfolioPage();
     en=document.documentElement.lang==="en";
     panel.setAttribute("aria-label",t("Optionale Hintergrundmusik","Optional background music"));
     heading.textContent=t("Musik zum Entspannen","Music to relax to");
-    notice.textContent=t("Wiedergabe über Wikimedia Commons erst nach deinem Klick.","Streams from Wikimedia Commons only after you click.");
+    notice.textContent=t("Frei nutzbare Musik · startet erst nach deinem Klick.","Free-to-use music · starts only after you click.");
     prev.setAttribute("aria-label",t("Vorheriger Titel","Previous track"));next.setAttribute("aria-label",t("Nächster Titel","Next track"));
     prev.title=prev.getAttribute("aria-label");next.title=next.getAttribute("aria-label");
     render();
