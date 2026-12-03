@@ -1,5 +1,6 @@
 /* Page-specific features are reinitialized after a same-document navigation. */
 var portfolioPageController;
+var portfolioRoot = new URL("../../", document.currentScript.src);
 function initPortfolioPage(){
   if(portfolioPageController)portfolioPageController.abort();
   portfolioPageController=new AbortController();
@@ -177,8 +178,12 @@ initPortfolioPage();
     {title:"Bedroom Window (Outlands)",file:"bedroom-window-outlands.mp3",genre:["Lo-fi","Lo-fi"]},
     {title:"Quiet Room",file:"quiet-room.mp3",genre:["Ambient","Ambient"]}
   ];
-  var root=document.currentScript?new URL("../../",document.currentScript.src):new URL("/jasonmikenadler/",location.origin);
+  var root=portfolioRoot;
   var index=0,active=false,audio=null,request=0;
+  var stateKey="portfolio-music-session-v23";
+  var saved=null;try{saved=JSON.parse(sessionStorage.getItem(stateKey)||"null");}catch(e){}
+  if(saved&&Number.isInteger(saved.index)&&saved.index>=0&&saved.index<tracks.length)index=saved.index;
+  function saveState(){try{sessionStorage.setItem(stateKey,JSON.stringify({index:index,active:active,time:audio&&Number.isFinite(audio.currentTime)?audio.currentTime:0}));}catch(e){}}
   var panel=document.createElement("aside");panel.className="ambient-panel music-player";panel.setAttribute("aria-label",t("Optionale Hintergrundmusik","Optional background music"));
   function el(tag,cls,content){var node=document.createElement(tag);node.className=cls||"";node.textContent=content||"";return node;}
   var heading=el("strong","music-heading",t("Musik zum Entspannen","Music to relax to"));
@@ -203,22 +208,24 @@ initPortfolioPage();
     play.setAttribute("aria-pressed",String(active));play.setAttribute("aria-label",active?t("Hintergrundmusik ausschalten","Turn background music off"):t("Hintergrundmusik einschalten","Turn background music on"));
     status.textContent=track.genre[en?1:0];
   }
-  function stop(){
+  function stop(preserve){
     request++;active=false;
     if(audio){var old=audio;audio=null;old.pause();old.removeAttribute("src");old.load();}
-    render();
+    render();if(!preserve)saveState();
   }
-  function start(){
-    stop();var token=++request;var track=tracks[index];active=true;render();status.textContent=t("Titel wird geladen …","Loading track …");
+  function start(position){
+    stop(true);var token=++request;var track=tracks[index];active=true;render();status.textContent=t("Titel wird geladen …","Loading track …");
     var player=new Audio();audio=player;player.preload="none";player.volume=.25;
     player.src=new URL("assets/music/"+track.file,root).href;
+    if(Number.isFinite(position)&&position>0)player.addEventListener("loadedmetadata",function(){if(token===request)try{player.currentTime=Math.min(position,Math.max(0,player.duration-.1));}catch(e){}},{once:true});
+    player.addEventListener("timeupdate",function(){if(token===request)saveState();});
     function fail(){if(token!==request)return;stop();status.textContent=t("Titel konnte nicht geladen werden. Erneut versuchen oder weiterspringen.","Track unavailable. Try again or skip.");}
-    player.addEventListener("playing",function(){if(token===request)render();});
+    player.addEventListener("playing",function(){if(token===request){render();saveState();}});
     player.addEventListener("error",fail);
     player.addEventListener("ended",function(){if(token===request){index=(index+1)%tracks.length;start();}});
     try{var promise=player.play();if(promise&&promise.catch)promise.catch(fail);}catch(e){fail();}
   }
-  function skip(delta){var wasActive=active;index=(index+delta+tracks.length)%tracks.length;if(wasActive)start();else render();}
+  function skip(delta){var wasActive=active;index=(index+delta+tracks.length)%tracks.length;if(wasActive)start();else{render();saveState();}}
   play.addEventListener("click",function(){if(active)stop();else start();});
   next.addEventListener("click",function(){skip(1);});prev.addEventListener("click",function(){skip(-1);});
   document.addEventListener("portfolio:pagechange",function(){
@@ -230,9 +237,9 @@ initPortfolioPage();
     prev.title=prev.getAttribute("aria-label");next.title=next.getAttribute("aria-label");
     render();
   });
-  document.addEventListener("visibilitychange",function(){if(document.hidden&&active)stop();});
-  window.addEventListener("pagehide",stop);
+  window.addEventListener("pagehide",function(){saveState();});
   render();
+  if(saved&&saved.active)start(saved.time);
 })();
 
 
@@ -242,10 +249,10 @@ initPortfolioPage();
 (function(){
   "use strict";
   if(!window.fetch||!window.DOMParser||!window.AbortController||!history.pushState)return;
-  var root=new URL("../..",document.currentScript.src);
+  var root=portfolioRoot;
   var pages=new Set(["","index.html","ueber-mich.html","werdegang.html","sozialpaedagogik.html","projekte.html","interessen.html","kontakt.html","portfolio.html","impressum.html","datenschutz.html","en/","en/index.html","en/about.html","en/journey.html","en/social-pedagogy.html","en/projects.html","en/interests.html","en/contact.html","en/portfolio.html","en/legal-notice.html","en/privacy.html"]);
   var pending=null,current=new URL(location.href);
-  function supported(url){return url.origin===root.origin&&url.pathname.startsWith(root.pathname)&&!url.search&&pages.has(url.pathname.slice(root.pathname.length));}
+  function supported(url){return url.origin===root.origin&&url.pathname.startsWith(root.pathname)&&pages.has(url.pathname.slice(root.pathname.length));}
   function samePath(a,b){return a.pathname===b.pathname&&a.search===b.search;}
   function scrollToHash(url){
     if(url.hash){try{var id=decodeURIComponent(url.hash.slice(1)),target=document.getElementById(id);if(target){target.scrollIntoView();return;}}catch(e){}}
@@ -256,7 +263,7 @@ initPortfolioPage();
     var controller=new AbortController();pending=controller;
     var oldMain=document.querySelector("main");if(oldMain)oldMain.setAttribute("aria-busy","true");
     try{
-      var response=await fetch(url.href,{signal:controller.signal,credentials:"same-origin"});
+      var response=await fetch(url.href,{signal:controller.signal,credentials:"same-origin",cache:"no-cache"});
       if(!response.ok)throw Error("Page not available");
       var doc=new DOMParser().parseFromString(await response.text(),"text/html");
       if(controller.signal.aborted)return;
@@ -276,7 +283,7 @@ initPortfolioPage();
       document.body.classList.remove("print-cv");
       initPortfolioPage();
       document.dispatchEvent(new Event("portfolio:pagechange"));
-      var main=document.querySelector("main");main.tabIndex=-1;main.focus({preventScroll:true});
+      var main=document.querySelector("main");main.tabIndex=-1;try{main.focus({preventScroll:true});}catch(e){main.focus();}
       scrollToHash(url);
     }catch(error){
       if(controller.signal.aborted)return;
@@ -285,12 +292,13 @@ initPortfolioPage();
     }finally{if(pending===controller){pending=null;if(oldMain)oldMain.removeAttribute("aria-busy");}}
   }
   document.addEventListener("click",function(event){
-    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-    var link=event.target.closest&&event.target.closest("a[href]");
+    if(event.defaultPrevented||(event.button!==undefined&&event.button!==0)||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    var target=event.target.nodeType===1?event.target:event.target.parentElement;
+    var link=target&&target.closest("a[href]");
     if(!link||link.hasAttribute("download")||(link.target&&link.target!=="_self"))return;
-    var url=new URL(link.href,location.href);
+    var url=new URL(link.getAttribute("href"),location.href);
     if(!supported(url)||samePath(url,new URL(location.href)))return;
     event.preventDefault();navigate(url,true);
-  });
+  },true);
   window.addEventListener("popstate",function(){var url=new URL(location.href);if(samePath(url,current)){if(pending){pending.abort();pending=null;}current=url;scrollToHash(url);return;}if(supported(url))navigate(url,false);else location.reload();});
 })();
