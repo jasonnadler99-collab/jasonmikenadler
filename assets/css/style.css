@@ -975,3 +975,15 @@ body:has(.ambient-toggle){padding-bottom:4rem}
 .ambient-panel .ambient-toggle{position:static;box-shadow:none;width:100%;text-align:center}
 body:has(.ambient-panel){padding-bottom:7rem}
 @media print{.ambient-panel{display:none!important}}
+
+/* Local music playlist */
+.ambient-panel{width:min(20rem,calc(100vw - 1.6rem));gap:.45rem}
+.music-track{font-size:.85rem;font-weight:650;text-align:center;overflow-wrap:anywhere}
+.music-controls{display:flex;align-items:stretch;gap:.45rem}
+.music-controls .ambient-toggle{flex:1;min-width:0;width:auto}
+.music-controls .music-next{height:auto;min-width:44px;font-size:1.2rem}
+.music-credit{font-size:.72rem;text-align:center;color:var(--c-muted)}
+.music-status{font-size:.76rem;color:var(--c-muted);text-align:center}
+.music-status:empty{display:none}
+body:has(.ambient-panel){padding-bottom:10rem}
+@media print{body:has(.ambient-panel){padding-bottom:0!important}}
