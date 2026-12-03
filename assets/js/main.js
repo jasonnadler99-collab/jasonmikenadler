@@ -1,3 +1,9 @@
+/* Page-specific features are reinitialized after a same-document navigation. */
+var portfolioPageController;
+function initPortfolioPage(){
+  if(portfolioPageController)portfolioPageController.abort();
+  portfolioPageController=new AbortController();
+  var signal=portfolioPageController.signal;
 /* ==========================================================================
    main.js – kleine Helfer für alle Seiten
    1. Hell/Dunkel-Schalter (speichert nur die Wahl "light" oder "dark")
@@ -33,7 +39,7 @@
   if (themeButton) {
     updateToggle(themeButton);
     if (themeMedia && typeof themeMedia.addEventListener === "function") {
-      themeMedia.addEventListener("change", function () { updateToggle(themeButton); });
+      themeMedia.addEventListener("change", function () { updateToggle(themeButton); }, {signal: signal});
     }
     themeButton.addEventListener("click", function () {
       var next = currentTheme() === "dark" ? "light" : "dark";
@@ -67,7 +73,7 @@
     // Außerhalb des Menüs oder auf einen Navigationslink klicken
     document.addEventListener("click", function (event) {
       if (!nav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
-    });
+    }, {signal: signal});
     nav.addEventListener("click", function (event) {
       if (event.target.closest && event.target.closest("a")) closeMenu();
     });
@@ -78,12 +84,12 @@
         closeMenu();
         menuButton.focus();
       }
-    });
+    }, {signal: signal});
 
     // Menü schließen, wenn das Fenster wieder breit wird
     window.addEventListener("resize", function () {
       if (window.innerWidth > 1120) closeMenu();
-    });
+    }, {signal: signal});
     // Erst nach erfolgreicher Einrichtung das Menü auf kleinen Geräten einklappen.
     root.classList.add("menu-ready");
   }
@@ -135,7 +141,7 @@ if(search){var items=Array.from(document.querySelectorAll(".search-results li"))
 var quiz=document.getElementById("portfolio-quiz"),feedback=document.getElementById("quiz-feedback");
 if(quiz){quiz.addEventListener("submit",function(e){e.preventDefault();var answer=new FormData(quiz).get("answer");feedback.textContent=answer==="html"?t("Richtig! HTML beschreibt die Struktur, CSS das Design und JavaScript das Verhalten.","Correct! HTML defines structure, CSS styling and JavaScript behavior."):t("Nicht ganz. Versuche es noch einmal.","Not quite. Try again.");});quiz.addEventListener("reset",function(){feedback.textContent="";});}
 document.querySelectorAll("[data-print]").forEach(function(button){button.addEventListener("click",function(){document.body.classList.add("print-cv");window.print();});});
-window.addEventListener("afterprint",function(){document.body.classList.remove("print-cv");});
+window.addEventListener("afterprint",function(){document.body.classList.remove("print-cv");},{signal:signal});
 document.querySelectorAll("[data-copy-url]").forEach(function(button){button.addEventListener("click",async function(){var s=document.getElementById("copy-status"),url=button.dataset.copyUrl;try{await navigator.clipboard.writeText(url);s.textContent=t("Link kopiert.","Link copied.");}catch(e){s.textContent=url;}});});
 var filters=document.querySelectorAll("[data-track-filter]"),stops=document.querySelectorAll(".track__stop[data-category]");
 filters.forEach(function(button){button.addEventListener("click",function(){var value=button.dataset.trackFilter;filters.forEach(function(b){b.setAttribute("aria-pressed",String(b===button));});stops.forEach(function(stop){stop.hidden=value!=="all"&&stop.dataset.category!==value;});});});
@@ -143,15 +149,34 @@ var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hid
 })();
 
 
+/* Consistent navigation on existing pages, even where markup predates the portfolio. */
+(function(){
+  var nav=document.querySelector(".main-nav ul");
+  if(nav&&!nav.querySelector('a[href="portfolio.html"]')){var li=document.createElement("li"),a=document.createElement("a");a.href="portfolio.html";a.textContent="Portfolio";li.appendChild(a);nav.appendChild(li);}
+})();
+
+(function(){
+ var form=document.getElementById("contact-draft");
+ if(form){form.hidden=false;form.addEventListener("submit",function(e){e.preventDefault();var subject=document.getElementById("draft-subject").value,message=document.getElementById("draft-message").value;window.location.href="mailto:jasonmikenadler@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);});}
+ var lang=document.documentElement.lang;
+ if(lang==="de"&&navigator.language&&navigator.language.toLowerCase().startsWith("en")&&document.querySelector(".hero")){
+   var banner=document.createElement("p");banner.className="wrap language-hint";banner.lang="en";banner.appendChild(document.createTextNode("Prefer English? "));
+   var link=document.createElement("a");link.href="en/index.html";link.textContent="Open the English website";banner.appendChild(link);
+   var main=document.querySelector("main");main.insertBefore(banner,main.firstChild);
+ }
+})();
+
+}
+initPortfolioPage();
 /* Optional music player. Recordings: Kevin MacLeod, CC BY 4.0, unchanged. */
 (function(){
   "use strict";
   var en=document.documentElement.lang==="en",t=function(de,eng){return en?eng:de;};
   var tracks=[
-    {title:"Clear Air",file:"Clear Air (ISRC USUAN1100626).mp3",isrc:"USUAN1100626",genre:t("Akustik · Gitarre & Klavier","Acoustic · guitar & piano")},
-    {title:"Sunshine",file:"Sunshine (ISRC USUAN1100517).mp3",isrc:"USUAN1100517",genre:t("Entspannter Pop","Relaxed pop")},
-    {title:"Somewhere Sunny (ver 2)",file:"Somewhere Sunny (ver 2) (ISRC USUAN1100567).mp3",isrc:"USUAN1100567",genre:t("Akustisches Gitarrenduo","Acoustic guitar duo")},
-    {title:"Chill Wave",file:"Chill Wave (ISRC USUAN1600048).mp3",isrc:"USUAN1600048",genre:"Chillwave · Groove"}
+    {title:"Clear Air",file:"Clear Air (ISRC USUAN1100626).mp3",isrc:"USUAN1100626",genre:["Akustik · Gitarre & Klavier","Acoustic · guitar & piano"]},
+    {title:"Sunshine",file:"Sunshine (ISRC USUAN1100517).mp3",isrc:"USUAN1100517",genre:["Entspannter Pop","Relaxed pop"]},
+    {title:"Somewhere Sunny (ver 2)",file:"Somewhere Sunny (ver 2) (ISRC USUAN1100567).mp3",isrc:"USUAN1100567",genre:["Akustisches Gitarrenduo","Acoustic guitar duo"]},
+    {title:"Chill Wave",file:"Chill Wave (ISRC USUAN1600048).mp3",isrc:"USUAN1600048",genre:["Chillwave · Groove","Chillwave · Groove"]}
   ];
   var index=0,active=false,audio=null,request=0;
   var panel=document.createElement("aside");panel.className="ambient-panel music-player";panel.setAttribute("aria-label",t("Optionale Hintergrundmusik","Optional background music"));
@@ -180,7 +205,7 @@ var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hid
     artist.href="https://incompetech.com/music/royalty-free/index.html?isrc="+track.isrc;
     play.textContent=active?t("Musik aus","Music off"):t("Musik einschalten","Play music");
     play.setAttribute("aria-pressed",String(active));play.setAttribute("aria-label",active?t("Hintergrundmusik ausschalten","Turn background music off"):t("Hintergrundmusik einschalten","Turn background music on"));
-    status.textContent=track.genre;
+    status.textContent=track.genre[en?1:0];
   }
   function stop(){
     request++;active=false;
@@ -202,24 +227,76 @@ var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hid
   play.addEventListener("click",function(){if(active)stop();else start();});
   next.addEventListener("click",function(){skip(1);});prev.addEventListener("click",function(){skip(-1);});
   volume.addEventListener("input",function(){if(audio)audio.volume=Number(volume.value);});
+  document.addEventListener("portfolio:pagechange",function(){
+    en=document.documentElement.lang==="en";
+    panel.setAttribute("aria-label",t("Optionale Hintergrundmusik","Optional background music"));
+    heading.textContent=t("Musik zum Entspannen","Music to relax to");
+    notice.textContent=t("Wiedergabe über Wikimedia Commons erst nach deinem Klick.","Streams from Wikimedia Commons only after you click.");
+    prev.setAttribute("aria-label",t("Vorheriger Titel","Previous track"));next.setAttribute("aria-label",t("Nächster Titel","Next track"));
+    prev.title=prev.getAttribute("aria-label");next.title=next.getAttribute("aria-label");
+    volumeLabel.textContent=t("Lautstärke","Volume");render();
+  });
   document.addEventListener("visibilitychange",function(){if(document.hidden&&active)stop();});
   window.addEventListener("pagehide",stop);
   render();
 })();
 
-/* Consistent navigation on existing pages, even where markup predates the portfolio. */
-(function(){
-  var nav=document.querySelector(".main-nav ul");
-  if(nav&&!nav.querySelector('a[href="portfolio.html"]')){var li=document.createElement("li"),a=document.createElement("a");a.href="portfolio.html";a.textContent="Portfolio";li.appendChild(a);nav.appendChild(li);}
-})();
 
+
+/* Navigate between the static HTML pages without destroying the music player.
+   Normal links, downloads, external sites and hard reloads still work. */
 (function(){
- var form=document.getElementById("contact-draft");
- if(form){form.hidden=false;form.addEventListener("submit",function(e){e.preventDefault();var subject=document.getElementById("draft-subject").value,message=document.getElementById("draft-message").value;window.location.href="mailto:jasonmikenadler@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);});}
- var lang=document.documentElement.lang;
- if(lang==="de"&&navigator.language&&navigator.language.toLowerCase().startsWith("en")&&document.querySelector(".hero")){
-   var banner=document.createElement("p");banner.className="wrap language-hint";banner.lang="en";banner.appendChild(document.createTextNode("Prefer English? "));
-   var link=document.createElement("a");link.href="en/index.html";link.textContent="Open the English website";banner.appendChild(link);
-   var main=document.querySelector("main");main.insertBefore(banner,main.firstChild);
- }
+  "use strict";
+  if(!window.fetch||!window.DOMParser||!window.AbortController||!history.pushState)return;
+  var root=new URL("../..",document.currentScript.src);
+  var pages=new Set(["","index.html","ueber-mich.html","werdegang.html","sozialpaedagogik.html","projekte.html","interessen.html","kontakt.html","portfolio.html","impressum.html","datenschutz.html","en/","en/index.html","en/about.html","en/journey.html","en/social-pedagogy.html","en/projects.html","en/interests.html","en/contact.html","en/portfolio.html","en/legal-notice.html","en/privacy.html"]);
+  var pending=null,current=new URL(location.href);
+  function supported(url){return url.origin===root.origin&&url.pathname.startsWith(root.pathname)&&!url.search&&pages.has(url.pathname.slice(root.pathname.length));}
+  function samePath(a,b){return a.pathname===b.pathname&&a.search===b.search;}
+  function scrollToHash(url){
+    if(url.hash){try{var id=decodeURIComponent(url.hash.slice(1)),target=document.getElementById(id);if(target){target.scrollIntoView();return;}}catch(e){}}
+    window.scrollTo(0,0);
+  }
+  async function navigate(url,push){
+    if(pending)pending.abort();
+    var controller=new AbortController();pending=controller;
+    var oldMain=document.querySelector("main");if(oldMain)oldMain.setAttribute("aria-busy","true");
+    try{
+      var response=await fetch(url.href,{signal:controller.signal,credentials:"same-origin"});
+      if(!response.ok)throw Error("Page not available");
+      var doc=new DOMParser().parseFromString(await response.text(),"text/html");
+      if(controller.signal.aborted)return;
+      var selectors=[".skip-link",".site-header","main",".site-footer"];
+      var pairs=selectors.map(function(selector){return [document.querySelector(selector),doc.querySelector(selector)];});
+      if(pairs.some(function(pair){return !pair[0]||!pair[1];}))throw Error("Missing page layout");
+      var metaSelectors=['meta[name="description"]','meta[property="og:title"]','meta[property="og:description"]','meta[property="og:locale"]','meta[property="og:image"]','link[rel="canonical"]','link[rel="alternate"][hreflang="de"]','link[rel="alternate"][hreflang="en"]','link[rel="manifest"]'];
+      if(push)history.pushState(null,"",url.href);
+      current=new URL(location.href);document.documentElement.lang=doc.documentElement.lang;
+      document.title=doc.title;
+      metaSelectors.forEach(function(selector){
+        var old=document.head.querySelector(selector),fresh=doc.head.querySelector(selector);
+        if(fresh){var copy=document.importNode(fresh,true);if(old)old.replaceWith(copy);else document.head.appendChild(copy);}
+        else if(old)old.remove();
+      });
+      pairs.forEach(function(pair){pair[0].replaceWith(document.importNode(pair[1],true));});
+      document.body.classList.remove("print-cv");
+      initPortfolioPage();
+      document.dispatchEvent(new Event("portfolio:pagechange"));
+      var main=document.querySelector("main");main.tabIndex=-1;main.focus({preventScroll:true});
+      scrollToHash(url);
+    }catch(error){
+      if(controller.signal.aborted)return;
+      if(oldMain)oldMain.removeAttribute("aria-busy");
+      if(push)location.assign(url.href);else location.reload();
+    }finally{if(pending===controller){pending=null;if(oldMain)oldMain.removeAttribute("aria-busy");}}
+  }
+  document.addEventListener("click",function(event){
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    var link=event.target.closest&&event.target.closest("a[href]");
+    if(!link||link.hasAttribute("download")||(link.target&&link.target!=="_self"))return;
+    var url=new URL(link.href,location.href);
+    if(!supported(url)||samePath(url,new URL(location.href)))return;
+    event.preventDefault();navigate(url,true);
+  });
+  window.addEventListener("popstate",function(){var url=new URL(location.href);if(samePath(url,current)){if(pending){pending.abort();pending=null;}current=url;scrollToHash(url);return;}if(supported(url))navigate(url,false);else location.reload();});
 })();
