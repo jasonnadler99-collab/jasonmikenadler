@@ -173,3 +173,8 @@ Einzelne Dateien kannst du auch direkt auf GitHub bearbeiten: Datei anklicken �
 ## Aktueller Stand (04.12.2026)
 
 Das Portfolio bündelt Lebenslauf, Kompetenzen, Fortbildungen und Referenz. Die Quiz-Demo steht unter Projekte, die Visitenkarte unter Kontakt. Der öffentliche Lebenslauf befindet sich in assets/docs/lebenslauf.pdf; Originalnachweise werden nicht hochgeladen. Die Navigation lädt Inhalte innerhalb desselben Dokuments, damit der Musikplayer erhalten bleibt. Die rechtlichen Angaben sind weiterhin fachlich zu prüfen. Die kanonische Domain ist https://jasonmikenadler.com/.
+
+
+## Wartungsverwaltung
+
+Auf derselben Website `https://jasonmikenadler.com/#verwaltung` öffnen. Einen kurzlebigen Fine-grained Personal Access Token für ausschließlich dieses Repository mit Contents: Read and write verwenden. Nie im Repository oder im Chat speichern. Mit GitHub verbinden, Betriebsmodus, Zeitfenster und Meldung auswählen und speichern. Der Token wird nach erfolgreichem Speichern oder Schließen des Formulars gelöscht. GitHub prüft die Schreibberechtigung und veröffentlicht Änderungen an maintenance.json über Pages. Bei automatischem Ende entscheidet die Zeitprüfung im Browser; das Konfigurationsfeld enabled muss nicht automatisch zurückgeschrieben werden. Die veröffentlichte Konfiguration wird beim Aufruf und regelmäßig bei sichtbarer Seite abgerufen. Dies ist eine clientseitige Wartungsanzeige, kein Schutz der öffentlich verfügbaren Dateien, kein HTTP-503-Modus. Bei erstmalig fehlgeschlagenem Abruf bleibt die Website verfügbar. Bei bereits geladener gültiger Konfiguration bleibt diese bis zum nächsten erfolgreichen Abruf wirksam. Die Verwaltung ist sichtbar, wenn der URL-Hash #verwaltung verwendet wird, auch während einer Wartung.
