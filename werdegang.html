@@ -52,7 +52,7 @@
           <li><a href="projekte.html">Projekte</a></li>
           <li><a href="interessen.html">Interessen</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
-        </ul>
+        <li><a href="portfolio.html">Portfolio</a></li></ul>
       </nav>
 
       <div class="header-tools">
@@ -75,54 +75,54 @@
     </header>
 
     <section class="section section--tight wrap" aria-label="Zeitleiste">
-      <ol class="track">
-        <li class="track__stop">
+      <div class="track-filter" hidden role="group" aria-label="Stationen filtern"><button type="button" class="tool-btn" data-track-filter="all" aria-pressed="true">Alle</button><button type="button" class="tool-btn" data-track-filter="school" aria-pressed="false">Schule</button><button type="button" class="tool-btn" data-track-filter="practice" aria-pressed="false">Praxis</button><button type="button" class="tool-btn" data-track-filter="volunteer" aria-pressed="false">Freiwilligendienst</button><button type="button" class="tool-btn" data-track-filter="training" aria-pressed="false">Ausbildung</button></div><ol class="track">
+        <li class="track__stop" data-category="school">
           <span class="track__date">2021 – 2025</span>
           <span class="track__type">Schule</span>
           <h2 class="h3-size">Best-Sabel-Oberschule</h2>
-          <p class="track__place">Berlin</p>
-          <p>Abschluss: Berufsbildungsreife (BBR).</p>
+          <p class="track__place">Berlin</p><details open><summary>Einblicke</summary>
+          <p>Abschluss: Berufsbildungsreife (BBR).</p></details>
         </li>
-        <li class="track__stop">
+        <li class="track__stop" data-category="practice">
           <span class="track__date">11/2023 – 02/2024</span>
           <span class="track__type">Praxiseinblick</span>
           <h2 class="h3-size">Gleisbau, Tiefbau und Maschinenbau</h2>
-          <p class="track__place">BUG Verkehrsbau SE</p>
-          <p>Einblicke in die Arbeit auf Baustellen und mit Maschinen. Im Sommer 2024 folgte eine weitere Praxiswoche.</p>
+          <p class="track__place">BUG Verkehrsbau SE</p><details open><summary>Einblicke</summary>
+          <p>Einblicke in die Arbeit auf Baustellen und mit Maschinen. Im Sommer 2024 folgte eine weitere Praxiswoche.</p></details>
         </li>
-        <li class="track__stop">
+        <li class="track__stop" data-category="practice">
           <span class="track__date">12/2024 – 02/2025</span>
           <span class="track__type">Praktikum</span>
           <h2 class="h3-size">Kochbereich</h2>
-          <p class="track__place">Mellowpark</p>
-          <p>Mitarbeit in der Küche – sorgfältig, sauber und im Team.</p>
+          <p class="track__place">Mellowpark</p><details open><summary>Einblicke</summary>
+          <p>Mitarbeit in der Küche – sorgfältig, sauber und im Team.</p></details>
         </li>
-        <li class="track__stop">
+        <li class="track__stop" data-category="practice">
           <span class="track__date">03/2025 – 06/2025</span>
           <span class="track__type">Praktikum</span>
           <h2 class="h3-size">Holzbereich</h2>
-          <p class="track__place">Mellowpark</p>
-          <p>Handwerkliche Arbeit mit Holz.</p>
+          <p class="track__place">Mellowpark</p><details open><summary>Einblicke</summary>
+          <p>Handwerkliche Arbeit mit Holz.</p></details>
         </li>
-        <li class="track__stop">
+        <li class="track__stop" data-category="volunteer">
           <span class="track__date">09/2025 – 08/2026</span>
           <span class="track__type">Praktikum und Bundesfreiwilligendienst</span>
           <h2 class="h3-size">Kinder- und Jugendfreizeiteinrichtung</h2>
-          <p class="track__place">Landhaus Rosenthal, Berlin</p>
-          <p>Selbstständiger Café-Betrieb, Aktivitäten mit Kindern, Mitarbeit bei Veranstaltungen, kleinere Reparaturen und Einarbeitung neuer Praktikantinnen und Praktikanten.</p>
+          <p class="track__place">Landhaus Rosenthal, Berlin</p><details open><summary>Einblicke</summary>
+          <p>Selbstständiger Café-Betrieb, Aktivitäten mit Kindern, Mitarbeit bei Veranstaltungen, kleinere Reparaturen und Einarbeitung neuer Praktikantinnen und Praktikanten.</p></details>
         </li>
-        <li class="track__stop is-current">
+        <li class="track__stop is-current" data-category="training">
           <span class="track__date">seit 2026</span>
           <span class="track__type">Ausbildung, 1. Ausbildungsjahr</span>
           <h2 class="h3-size">Sozialpädagogischer Assistent</h2>
-          <p class="track__place">Berufliche Schule für Sozialwesen Pankow</p>
-          <p>Die Ausbildung läuft – hier lerne ich das fachliche Handwerkszeug für die Arbeit mit Kindern und Jugendlichen.</p>
+          <p class="track__place">Berufliche Schule für Sozialwesen Pankow</p><details open><summary>Einblicke</summary>
+          <p>Die Ausbildung läuft – hier lerne ich das fachliche Handwerkszeug für die Arbeit mit Kindern und Jugendlichen.</p></details>
         </li>
       </ol>
     </section>
 
     <section class="section wrap" aria-labelledby="cv">
-      <h2 id="cv">Lebenslauf</h2>
+      <h2 id="cv">Lebenslauf</h2><p><a class="btn" href="portfolio.html#lebenslauf">Kurzlebenslauf öffnen</a></p>
       <!-- LEBENSLAUF-PLATZHALTER: siehe Kommentar auf ueber-mich.html und README.md.
            Später ersetzen durch: <p><a class="btn btn--ghost" href="assets/docs/lebenslauf.pdf">Lebenslauf ansehen (PDF)</a></p> -->
       <div class="note">
