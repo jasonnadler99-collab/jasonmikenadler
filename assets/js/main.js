@@ -141,3 +141,44 @@ var filters=document.querySelectorAll("[data-track-filter]"),stops=document.quer
 filters.forEach(function(button){button.addEventListener("click",function(){var value=button.dataset.trackFilter;filters.forEach(function(b){b.setAttribute("aria-pressed",String(b===button));});stops.forEach(function(stop){stop.hidden=value!=="all"&&stop.dataset.category!==value;});});});
 var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hidden=false;
 })();
+
+/* Optional original ambient background music: no audio files or external services. */
+(function(){
+  "use strict";
+  var Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio)return;
+  var en=document.documentElement.lang==="en",ctx=null,master=null,timer=null,playing=false,pending=false,generation=0,voices=new Set();
+  var chords=[[48,55,60,64,67],[45,52,57,60,64],[41,48,53,57,60],[43,50,55,59,62]];
+  var chordIndex=0;
+  var button=document.createElement("button");
+  button.type="button";button.className="ambient-toggle";button.setAttribute("aria-pressed","false");
+  function label(){button.textContent=playing?(en?"Music on":"Musik an"):(en?"Music off":"Musik aus");button.title=playing?(en?"Turn background music off":"Hintergrundmusik ausschalten"):(en?"Turn background music on":"Hintergrundmusik einschalten");button.setAttribute("aria-label",button.title);button.setAttribute("aria-pressed",String(playing));}
+  label();document.body.appendChild(button);
+  function note(midi,at,duration,volume,type){
+    var osc=ctx.createOscillator(),gain=ctx.createGain(),v={osc:osc,gain:gain};
+    voices.add(v);osc.type=type;osc.frequency.value=440*Math.pow(2,(midi-69)/12);
+    gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(volume,at+Math.min(1.7,duration/3));gain.gain.setValueAtTime(volume,at+duration*.55);gain.gain.linearRampToValueAtTime(0,at+duration);
+    osc.connect(gain);gain.connect(master);osc.onended=function(){voices.delete(v);osc.disconnect();gain.disconnect();};osc.start(at);osc.stop(at+duration+.03);
+  }
+  function phrase(){
+    if(!playing)return;var at=ctx.currentTime+.08,chord=chords[chordIndex++%chords.length];
+    chord.slice(0,4).forEach(function(n,i){note(n,at+i*.13,7.7,.045,"sine");});
+    [chord[4]+12,chord[2]+12,chord[3]+12].forEach(function(n,i){note(n,at+1.4+i*1.65,2.4,.018,"sine");});
+  }
+  function stop(){
+    generation++;playing=false;pending=false;clearInterval(timer);timer=null;
+    if(ctx&&master){var now=ctx.currentTime;master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(0,now,.08);voices.forEach(function(v){try{v.osc.stop(now+.35);}catch(e){}});}
+    label();
+  }
+  button.addEventListener("click",async function(){
+    if(playing||pending){stop();return;}
+    pending=true;var token=++generation;
+    try{
+      if(!ctx){ctx=new Audio();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);}
+      await ctx.resume();if(token!==generation)return;
+      pending=false;playing=true;chordIndex=0;var now=ctx.currentTime;master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(.42,now,.2);phrase();timer=setInterval(phrase,7000);label();
+    }catch(e){stop();}
+  });
+  document.addEventListener("visibilitychange",function(){if(document.hidden)stop();});
+  window.addEventListener("pagehide",stop);
+})();
