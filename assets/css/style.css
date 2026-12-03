@@ -992,3 +992,6 @@ body:has(.music-player){padding-bottom:12rem}
 .photo--personal{object-position:center 42%;}
 .hero__portrait .photo--personal{object-position:center 40%;}
 .gallery img.gallery-personal{aspect-ratio:4/5;object-fit:cover;object-position:center 35%;}
+
+/* Compatibility guard: even stale music-player markup must not show a volume slider. */
+.music-player input[type="range"],.music-player .music-extra,.music-player label[for="background-volume"]{display:none!important}
