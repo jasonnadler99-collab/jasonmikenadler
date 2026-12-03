@@ -168,3 +168,8 @@ Einzelne Dateien kannst du auch direkt auf GitHub bearbeiten: Datei anklicken �
 - **Animationen:** nur zwei ruhige Effekte (Einblenden auf der Startseite, „Gleis verlegen“ auf der Werdegang-Seite). Wer im System „Bewegung reduzieren“ eingestellt hat, sieht keine Animationen.
 - **Jahreszahl im Footer:** wird automatisch aktualisiert.
 - **Kein Kontaktformular:** Der E-Mail-Link öffnet das E-Mail-Programm der Besucher.
+
+
+## Aktueller Stand (04.12.2026)
+
+Das Portfolio bündelt Lebenslauf, Kompetenzen, Fortbildungen und Referenz. Die Quiz-Demo steht unter Projekte, die Visitenkarte unter Kontakt. Der öffentliche Lebenslauf befindet sich in assets/docs/lebenslauf.pdf; Originalnachweise werden nicht hochgeladen. Die Navigation lädt Inhalte innerhalb desselben Dokuments, damit der Musikplayer erhalten bleibt. Die rechtlichen Angaben sind weiterhin fachlich zu prüfen. Die kanonische Domain ist https://jasonmikenadler.com/.
