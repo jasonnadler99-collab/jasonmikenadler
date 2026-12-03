@@ -1,3 +1,9 @@
+/* Page-specific features are reinitialized after a same-document navigation. */
+var portfolioPageController;
+function initPortfolioPage(){
+  if(portfolioPageController)portfolioPageController.abort();
+  portfolioPageController=new AbortController();
+  var signal=portfolioPageController.signal;
 /* ==========================================================================
    main.js – kleine Helfer für alle Seiten
    1. Hell/Dunkel-Schalter (speichert nur die Wahl "light" oder "dark")
@@ -33,7 +39,7 @@
   if (themeButton) {
     updateToggle(themeButton);
     if (themeMedia && typeof themeMedia.addEventListener === "function") {
-      themeMedia.addEventListener("change", function () { updateToggle(themeButton); });
+      themeMedia.addEventListener("change", function () { updateToggle(themeButton); }, {signal: signal});
     }
     themeButton.addEventListener("click", function () {
       var next = currentTheme() === "dark" ? "light" : "dark";
@@ -67,7 +73,7 @@
     // Außerhalb des Menüs oder auf einen Navigationslink klicken
     document.addEventListener("click", function (event) {
       if (!nav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
-    });
+    }, {signal: signal});
     nav.addEventListener("click", function (event) {
       if (event.target.closest && event.target.closest("a")) closeMenu();
     });
@@ -78,12 +84,12 @@
         closeMenu();
         menuButton.focus();
       }
-    });
+    }, {signal: signal});
 
     // Menü schließen, wenn das Fenster wieder breit wird
     window.addEventListener("resize", function () {
       if (window.innerWidth > 1120) closeMenu();
-    });
+    }, {signal: signal});
     // Erst nach erfolgreicher Einrichtung das Menü auf kleinen Geräten einklappen.
     root.classList.add("menu-ready");
   }
@@ -135,7 +141,7 @@ if(search){var items=Array.from(document.querySelectorAll(".search-results li"))
 var quiz=document.getElementById("portfolio-quiz"),feedback=document.getElementById("quiz-feedback");
 if(quiz){quiz.addEventListener("submit",function(e){e.preventDefault();var answer=new FormData(quiz).get("answer");feedback.textContent=answer==="html"?t("Richtig! HTML beschreibt die Struktur, CSS das Design und JavaScript das Verhalten.","Correct! HTML defines structure, CSS styling and JavaScript behavior."):t("Nicht ganz. Versuche es noch einmal.","Not quite. Try again.");});quiz.addEventListener("reset",function(){feedback.textContent="";});}
 document.querySelectorAll("[data-print]").forEach(function(button){button.addEventListener("click",function(){document.body.classList.add("print-cv");window.print();});});
-window.addEventListener("afterprint",function(){document.body.classList.remove("print-cv");});
+window.addEventListener("afterprint",function(){document.body.classList.remove("print-cv");},{signal:signal});
 document.querySelectorAll("[data-copy-url]").forEach(function(button){button.addEventListener("click",async function(){var s=document.getElementById("copy-status"),url=button.dataset.copyUrl;try{await navigator.clipboard.writeText(url);s.textContent=t("Link kopiert.","Link copied.");}catch(e){s.textContent=url;}});});
 var filters=document.querySelectorAll("[data-track-filter]"),stops=document.querySelectorAll(".track__stop[data-category]");
 filters.forEach(function(button){button.addEventListener("click",function(){var value=button.dataset.trackFilter;filters.forEach(function(b){b.setAttribute("aria-pressed",String(b===button));});stops.forEach(function(stop){stop.hidden=value!=="all"&&stop.dataset.category!==value;});});});
@@ -143,14 +149,33 @@ var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hid
 })();
 
 
+/* Consistent navigation on existing pages, even where markup predates the portfolio. */
+(function(){
+  var nav=document.querySelector(".main-nav ul");
+  if(nav&&!nav.querySelector('a[href="portfolio.html"]')){var li=document.createElement("li"),a=document.createElement("a");a.href="portfolio.html";a.textContent="Portfolio";li.appendChild(a);nav.appendChild(li);}
+})();
+
+(function(){
+ var form=document.getElementById("contact-draft");
+ if(form){form.hidden=false;form.addEventListener("submit",function(e){e.preventDefault();var subject=document.getElementById("draft-subject").value,message=document.getElementById("draft-message").value;window.location.href="mailto:jasonmikenadler@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);});}
+ var lang=document.documentElement.lang;
+ if(lang==="de"&&navigator.language&&navigator.language.toLowerCase().startsWith("en")&&document.querySelector(".hero")){
+   var banner=document.createElement("p");banner.className="wrap language-hint";banner.lang="en";banner.appendChild(document.createTextNode("Prefer English? "));
+   var link=document.createElement("a");link.href="en/index.html";link.textContent="Open the English website";banner.appendChild(link);
+   var main=document.querySelector("main");main.insertBefore(banner,main.firstChild);
+ }
+})();
+
+}
+initPortfolioPage();
 /* Optional music player. Local recordings: AERIS MUSIC, CC0 1.0. */
 (function(){
   "use strict";
   var en=document.documentElement.lang==="en",t=function(de,eng){return en?eng:de;};
   var tracks=[
-    {title:"Evergreen (Open Road)",file:"evergreen-open-road.mp3",genre:t("Entspannter Pop","Mellow pop")},
-    {title:"Bedroom Window (Outlands)",file:"bedroom-window-outlands.mp3",genre:"Lo-fi"},
-    {title:"Quiet Room",file:"quiet-room.mp3",genre:"Ambient"}
+    {title:"Evergreen (Open Road)",file:"evergreen-open-road.mp3",genre:["Entspannter Pop","Mellow pop"]},
+    {title:"Bedroom Window (Outlands)",file:"bedroom-window-outlands.mp3",genre:["Lo-fi","Lo-fi"]},
+    {title:"Quiet Room",file:"quiet-room.mp3",genre:["Ambient","Ambient"]}
   ];
   var root=document.currentScript?new URL("../../",document.currentScript.src):new URL("/jasonmikenadler/",location.origin);
   var index=0,active=false,audio=null,request=0;
@@ -170,17 +195,13 @@ var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hid
   var artist=el("a","","AERIS MUSIC"),license=el("a","","CC0 1.0");
   artist.target=license.target="_blank";artist.rel=license.rel="noopener noreferrer";license.href="https://creativecommons.org/publicdomain/zero/1.0/";
   credits.append(artist,document.createTextNode(" · "),license);
-  var detail=el("div","music-extra");
-  var volumeLabel=el("label","",t("Lautstärke","Volume"));
-  var volume=el("input");volume.type="range";volume.min="0";volume.max="1";volume.step=".05";volume.value=".25";volume.id="background-volume";volumeLabel.htmlFor=volume.id;
-  detail.append(volumeLabel,volume);
-  panel.append(heading,title,controls,detail,status,credits,notice);document.body.appendChild(panel);
+  panel.append(heading,title,controls,status,credits,notice);document.body.appendChild(panel);
   function render(){
     var track=tracks[index];title.textContent=track.title+" · "+(index+1)+"/"+tracks.length;
     artist.href=new URL("assets/music/CREDITS.md",root).href;
-    play.textContent=active?t("Musik ausschalten","Music off"):t("Musik einschalten","Play music");
+    play.textContent=active?t("Musik aus","Music off"):t("Musik einschalten","Play music");
     play.setAttribute("aria-pressed",String(active));play.setAttribute("aria-label",active?t("Hintergrundmusik ausschalten","Turn background music off"):t("Hintergrundmusik einschalten","Turn background music on"));
-    status.textContent=track.genre;
+    status.textContent=track.genre[en?1:0];
   }
   function stop(){
     request++;active=false;
@@ -189,7 +210,7 @@ var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hid
   }
   function start(){
     stop();var token=++request;var track=tracks[index];active=true;render();status.textContent=t("Titel wird geladen …","Loading track …");
-    var player=new Audio();audio=player;player.preload="none";player.volume=Number(volume.value);
+    var player=new Audio();audio=player;player.preload="none";player.volume=.25;
     player.src=new URL("assets/music/"+track.file,root).href;
     function fail(){if(token!==request)return;stop();status.textContent=t("Titel konnte nicht geladen werden. Erneut versuchen oder weiterspringen.","Track unavailable. Try again or skip.");}
     player.addEventListener("playing",function(){if(token===request)render();});
@@ -200,25 +221,76 @@ var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hid
   function skip(delta){var wasActive=active;index=(index+delta+tracks.length)%tracks.length;if(wasActive)start();else render();}
   play.addEventListener("click",function(){if(active)stop();else start();});
   next.addEventListener("click",function(){skip(1);});prev.addEventListener("click",function(){skip(-1);});
-  volume.addEventListener("input",function(){if(audio)audio.volume=Number(volume.value);});
+  document.addEventListener("portfolio:pagechange",function(){
+    en=document.documentElement.lang==="en";
+    panel.setAttribute("aria-label",t("Optionale Hintergrundmusik","Optional background music"));
+    heading.textContent=t("Musik zum Entspannen","Music to relax to");
+    notice.textContent=t("Frei nutzbare Musik · startet erst nach deinem Klick.","Free-to-use music · starts only after you click.");
+    prev.setAttribute("aria-label",t("Vorheriger Titel","Previous track"));next.setAttribute("aria-label",t("Nächster Titel","Next track"));
+    prev.title=prev.getAttribute("aria-label");next.title=next.getAttribute("aria-label");
+    render();
+  });
   document.addEventListener("visibilitychange",function(){if(document.hidden&&active)stop();});
   window.addEventListener("pagehide",stop);
   render();
 })();
 
-/* Consistent navigation on existing pages, even where markup predates the portfolio. */
-(function(){
-  var nav=document.querySelector(".main-nav ul");
-  if(nav&&!nav.querySelector('a[href="portfolio.html"]')){var li=document.createElement("li"),a=document.createElement("a");a.href="portfolio.html";a.textContent="Portfolio";li.appendChild(a);nav.appendChild(li);}
-})();
 
+
+/* Navigate between the static HTML pages without destroying the music player.
+   Normal links, downloads, external sites and hard reloads still work. */
 (function(){
- var form=document.getElementById("contact-draft");
- if(form){form.hidden=false;form.addEventListener("submit",function(e){e.preventDefault();var subject=document.getElementById("draft-subject").value,message=document.getElementById("draft-message").value;window.location.href="mailto:jasonmikenadler@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);});}
- var lang=document.documentElement.lang;
- if(lang==="de"&&navigator.language&&navigator.language.toLowerCase().startsWith("en")&&document.querySelector(".hero")){
-   var banner=document.createElement("p");banner.className="wrap language-hint";banner.lang="en";banner.appendChild(document.createTextNode("Prefer English? "));
-   var link=document.createElement("a");link.href="en/index.html";link.textContent="Open the English website";banner.appendChild(link);
-   var main=document.querySelector("main");main.insertBefore(banner,main.firstChild);
- }
+  "use strict";
+  if(!window.fetch||!window.DOMParser||!window.AbortController||!history.pushState)return;
+  var root=new URL("../..",document.currentScript.src);
+  var pages=new Set(["","index.html","ueber-mich.html","werdegang.html","sozialpaedagogik.html","projekte.html","interessen.html","kontakt.html","portfolio.html","impressum.html","datenschutz.html","en/","en/index.html","en/about.html","en/journey.html","en/social-pedagogy.html","en/projects.html","en/interests.html","en/contact.html","en/portfolio.html","en/legal-notice.html","en/privacy.html"]);
+  var pending=null,current=new URL(location.href);
+  function supported(url){return url.origin===root.origin&&url.pathname.startsWith(root.pathname)&&!url.search&&pages.has(url.pathname.slice(root.pathname.length));}
+  function samePath(a,b){return a.pathname===b.pathname&&a.search===b.search;}
+  function scrollToHash(url){
+    if(url.hash){try{var id=decodeURIComponent(url.hash.slice(1)),target=document.getElementById(id);if(target){target.scrollIntoView();return;}}catch(e){}}
+    window.scrollTo(0,0);
+  }
+  async function navigate(url,push){
+    if(pending)pending.abort();
+    var controller=new AbortController();pending=controller;
+    var oldMain=document.querySelector("main");if(oldMain)oldMain.setAttribute("aria-busy","true");
+    try{
+      var response=await fetch(url.href,{signal:controller.signal,credentials:"same-origin"});
+      if(!response.ok)throw Error("Page not available");
+      var doc=new DOMParser().parseFromString(await response.text(),"text/html");
+      if(controller.signal.aborted)return;
+      var selectors=[".skip-link",".site-header","main",".site-footer"];
+      var pairs=selectors.map(function(selector){return [document.querySelector(selector),doc.querySelector(selector)];});
+      if(pairs.some(function(pair){return !pair[0]||!pair[1];}))throw Error("Missing page layout");
+      var metaSelectors=['meta[name="description"]','meta[property="og:title"]','meta[property="og:description"]','meta[property="og:locale"]','meta[property="og:image"]','link[rel="canonical"]','link[rel="alternate"][hreflang="de"]','link[rel="alternate"][hreflang="en"]','link[rel="manifest"]'];
+      if(push)history.pushState(null,"",url.href);
+      current=new URL(location.href);document.documentElement.lang=doc.documentElement.lang;
+      document.title=doc.title;
+      metaSelectors.forEach(function(selector){
+        var old=document.head.querySelector(selector),fresh=doc.head.querySelector(selector);
+        if(fresh){var copy=document.importNode(fresh,true);if(old)old.replaceWith(copy);else document.head.appendChild(copy);}
+        else if(old)old.remove();
+      });
+      pairs.forEach(function(pair){pair[0].replaceWith(document.importNode(pair[1],true));});
+      document.body.classList.remove("print-cv");
+      initPortfolioPage();
+      document.dispatchEvent(new Event("portfolio:pagechange"));
+      var main=document.querySelector("main");main.tabIndex=-1;main.focus({preventScroll:true});
+      scrollToHash(url);
+    }catch(error){
+      if(controller.signal.aborted)return;
+      if(oldMain)oldMain.removeAttribute("aria-busy");
+      if(push)location.assign(url.href);else location.reload();
+    }finally{if(pending===controller){pending=null;if(oldMain)oldMain.removeAttribute("aria-busy");}}
+  }
+  document.addEventListener("click",function(event){
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    var link=event.target.closest&&event.target.closest("a[href]");
+    if(!link||link.hasAttribute("download")||(link.target&&link.target!=="_self"))return;
+    var url=new URL(link.href,location.href);
+    if(!supported(url)||samePath(url,new URL(location.href)))return;
+    event.preventDefault();navigate(url,true);
+  });
+  window.addEventListener("popstate",function(){var url=new URL(location.href);if(samePath(url,current)){if(pending){pending.abort();pending=null;}current=url;scrollToHash(url);return;}if(supported(url))navigate(url,false);else location.reload();});
 })();

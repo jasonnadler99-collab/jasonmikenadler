@@ -983,9 +983,12 @@ body:has(.ambient-panel){padding-bottom:7rem}
 .music-controls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:.35rem;align-items:center}
 .music-controls .music-skip{font-size:1.55rem;padding:0}
 .music-controls .ambient-toggle{font-size:.8rem;padding:.5rem .3rem}
-.music-extra{display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:var(--c-muted)}
-.music-extra input{min-width:0;flex:1;accent-color:var(--c-accent)}
 .music-credits,.music-notice{font-size:.72rem;line-height:1.35;color:var(--c-muted)}
 .music-player .ambient-hint{text-align:left;padding:0}
-body:has(.music-player){padding-bottom:15rem}
+body:has(.music-player){padding-bottom:12rem}
 @media print{body:has(.music-player){padding-bottom:0!important}}
+
+/* Preserve the framing of the new personal photographs. */
+.photo--personal{object-position:center 42%;}
+.hero__portrait .photo--personal{object-position:center 40%;}
+.gallery img.gallery-personal{aspect-ratio:4/5;object-fit:cover;object-position:center 35%;}
