@@ -932,3 +932,31 @@ main { display: block; }
 @media (hover: none) {
   .project:hover { transform: none; }
 }
+
+/* Portfolio 2.0 */
+.portfolio-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.portfolio-card,.cv-sheet,.portfolio-details {background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius);padding:clamp(1rem,3vw,2rem)}
+.portfolio-card p:last-child,.portfolio-details p:last-child{margin-bottom:0}
+.portfolio-details{margin:.75rem 0;padding:1rem 1.25rem}
+.portfolio-details summary{cursor:pointer;font-weight:600;color:var(--c-ink)}
+.portfolio-details[open] summary{margin-bottom:.75rem}
+.portfolio-input{display:block;width:min(100%,34rem);margin:.5rem 0 1rem;padding:.8rem 1rem;border:1px solid var(--c-muted);border-radius:var(--radius);font:inherit;background:var(--c-bg);color:var(--c-ink)}
+.search-results{list-style:none;padding:0;max-width:42rem}
+.search-results li{border-bottom:1px solid var(--c-line);padding:.75rem 0}
+.search-results p{margin:0;color:var(--c-muted)}
+.cv-list{display:grid;grid-template-columns:minmax(7rem,1fr) minmax(0,3fr);gap:.65rem 1.25rem}
+.cv-list dt{font-weight:600;color:var(--c-accent)}
+.cv-list dd{margin:0}
+#portfolio-quiz fieldset{border:0;padding:0;margin:0}
+#portfolio-quiz legend{font-weight:700;margin-bottom:1rem}
+#portfolio-quiz label{display:block;padding:.55rem .25rem;cursor:pointer}
+#portfolio-quiz input{accent-color:var(--c-accent);margin-right:.5rem}
+#quiz-feedback:not(:empty),#copy-status:not(:empty){margin-top:1rem}
+.track-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 2rem}
+.track-filter button[aria-pressed=true]{background:var(--c-accent);color:var(--c-on-accent);border-color:var(--c-accent)}
+.track__stop details{margin-top:.5rem}
+.track__stop summary{cursor:pointer;color:var(--c-accent)}
+[hidden]{display:none!important}
+@media(min-width:1121px) and (max-width:1250px){.main-nav a{padding-inline:.35rem;font-size:.88rem}}
+@media(max-width:500px){.cv-list{grid-template-columns:1fr;gap:.25rem}.cv-list dd{margin-bottom:.65rem}}
+@media print{body{background:#fff!important;color:#000!important;font-size:11pt}.site-header,.site-footer,.skip-link{display:none!important}body.print-cv main>:not(#lebenslauf){display:none!important}body.print-cv #lebenslauf{padding:0;border:0}body.print-cv #lebenslauf>.btn-row{display:none}body.print-cv .cv-sheet{background:#fff;color:#000;border:0;padding:0}body.print-cv .cv-sheet *{color:#000!important}body.print-cv .cv-sheet a{display:none}.cv-list{break-inside:avoid}}
