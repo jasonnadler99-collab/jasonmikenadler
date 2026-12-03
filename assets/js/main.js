@@ -126,3 +126,79 @@
     });
   }
 })();
+
+(function(){
+"use strict";
+var en=document.documentElement.lang==="en",t=function(de,eng){return en?eng:de;};
+var search=document.getElementById("site-search");
+if(search){var items=Array.from(document.querySelectorAll(".search-results li")),count=document.getElementById("search-count");function filter(){var q=search.value.toLocaleLowerCase().trim(),n=0;items.forEach(function(item){item.hidden=!item.textContent.toLocaleLowerCase().includes(q);if(!item.hidden)n++;});count.textContent=n+" "+t("Treffer","results");}search.addEventListener("input",filter);filter();}
+var quiz=document.getElementById("portfolio-quiz"),feedback=document.getElementById("quiz-feedback");
+if(quiz){quiz.addEventListener("submit",function(e){e.preventDefault();var answer=new FormData(quiz).get("answer");feedback.textContent=answer==="html"?t("Richtig! HTML beschreibt die Struktur, CSS das Design und JavaScript das Verhalten.","Correct! HTML defines structure, CSS styling and JavaScript behavior."):t("Nicht ganz. Versuche es noch einmal.","Not quite. Try again.");});quiz.addEventListener("reset",function(){feedback.textContent="";});}
+document.querySelectorAll("[data-print]").forEach(function(button){button.addEventListener("click",function(){document.body.classList.add("print-cv");window.print();});});
+window.addEventListener("afterprint",function(){document.body.classList.remove("print-cv");});
+document.querySelectorAll("[data-copy-url]").forEach(function(button){button.addEventListener("click",async function(){var s=document.getElementById("copy-status"),url=button.dataset.copyUrl;try{await navigator.clipboard.writeText(url);s.textContent=t("Link kopiert.","Link copied.");}catch(e){s.textContent=url;}});});
+var filters=document.querySelectorAll("[data-track-filter]"),stops=document.querySelectorAll(".track__stop[data-category]");
+filters.forEach(function(button){button.addEventListener("click",function(){var value=button.dataset.trackFilter;filters.forEach(function(b){b.setAttribute("aria-pressed",String(b===button));});stops.forEach(function(stop){stop.hidden=value!=="all"&&stop.dataset.category!==value;});});});
+var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hidden=false;
+})();
+
+/* Optional original ambient background music: no audio files or external services. */
+(function(){
+  "use strict";
+  var Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio)return;
+  var en=document.documentElement.lang==="en",ctx=null,master=null,timer=null,playing=false,pending=false,generation=0,voices=new Set();
+  var chords=[[48,55,60,64,67],[45,52,57,60,64],[41,48,53,57,60],[43,50,55,59,62]];
+  var chordIndex=0;
+  var button=document.createElement("button");
+  button.type="button";button.className="ambient-toggle";button.setAttribute("aria-pressed","false");
+  function label(){button.textContent=playing?(en?"Turn background music off":"Hintergrundmusik ausschalten"):(en?"Turn background music on":"Hintergrundmusik einschalten");button.title=playing?(en?"Turn background music off":"Hintergrundmusik ausschalten"):(en?"Turn background music on":"Hintergrundmusik einschalten");button.setAttribute("aria-label",button.title);button.setAttribute("aria-pressed",String(playing));}
+  label();
+  var panel=document.createElement("aside");panel.className="ambient-panel";panel.setAttribute("aria-label",en?"Optional background music":"Optionale Hintergrundmusik");
+  var hint=document.createElement("span");hint.className="ambient-hint";hint.textContent=en?"Relax with soft ambient sounds":"Entspannen mit sanften Ambient-Klängen";
+  panel.appendChild(hint);panel.appendChild(button);document.body.appendChild(panel);
+  function note(midi,at,duration,volume,type){
+    var osc=ctx.createOscillator(),gain=ctx.createGain(),v={osc:osc,gain:gain};
+    voices.add(v);osc.type=type;osc.frequency.value=440*Math.pow(2,(midi-69)/12);
+    gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(volume,at+Math.min(1.7,duration/3));gain.gain.setValueAtTime(volume,at+duration*.55);gain.gain.linearRampToValueAtTime(0,at+duration);
+    osc.connect(gain);gain.connect(master);osc.onended=function(){voices.delete(v);osc.disconnect();gain.disconnect();};osc.start(at);osc.stop(at+duration+.03);
+  }
+  function phrase(){
+    if(!playing)return;var at=ctx.currentTime+.08,chord=chords[chordIndex++%chords.length];
+    chord.slice(0,4).forEach(function(n,i){note(n,at+i*.13,7.7,.045,"sine");});
+    [chord[4]+12,chord[2]+12,chord[3]+12].forEach(function(n,i){note(n,at+1.4+i*1.65,2.4,.018,"sine");});
+  }
+  function stop(){
+    generation++;playing=false;pending=false;clearInterval(timer);timer=null;
+    if(ctx&&master){var now=ctx.currentTime;master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(0,now,.08);voices.forEach(function(v){try{v.osc.stop(now+.35);}catch(e){}});}
+    label();
+  }
+  button.addEventListener("click",async function(){
+    if(playing||pending){stop();return;}
+    pending=true;var token=++generation;
+    try{
+      if(!ctx){ctx=new Audio();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);}
+      await ctx.resume();if(token!==generation)return;
+      pending=false;playing=true;chordIndex=0;var now=ctx.currentTime;master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(.42,now,.2);phrase();timer=setInterval(phrase,7000);label();
+    }catch(e){stop();}
+  });
+  document.addEventListener("visibilitychange",function(){if(document.hidden)stop();});
+  window.addEventListener("pagehide",stop);
+})();
+
+/* Consistent navigation on existing pages, even where markup predates the portfolio. */
+(function(){
+  var nav=document.querySelector(".main-nav ul");
+  if(nav&&!nav.querySelector('a[href="portfolio.html"]')){var li=document.createElement("li"),a=document.createElement("a");a.href="portfolio.html";a.textContent="Portfolio";li.appendChild(a);nav.appendChild(li);}
+})();
+
+(function(){
+ var form=document.getElementById("contact-draft");
+ if(form){form.hidden=false;form.addEventListener("submit",function(e){e.preventDefault();var subject=document.getElementById("draft-subject").value,message=document.getElementById("draft-message").value;window.location.href="mailto:jasonmikenadler@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);});}
+ var lang=document.documentElement.lang;
+ if(lang==="de"&&navigator.language&&navigator.language.toLowerCase().startsWith("en")&&document.querySelector(".hero")){
+   var banner=document.createElement("p");banner.className="wrap language-hint";banner.lang="en";banner.appendChild(document.createTextNode("Prefer English? "));
+   var link=document.createElement("a");link.href="en/index.html";link.textContent="Open the English website";banner.appendChild(link);
+   var main=document.querySelector("main");main.insertBefore(banner,main.firstChild);
+ }
+})();

@@ -34,6 +34,8 @@
       } catch (e) {}
     })();
   </script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#132c4b">
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -52,7 +54,7 @@
           <li><a href="projekte.html">Projekte</a></li>
           <li><a href="interessen.html">Interessen</a></li>
           <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
-        </ul>
+        <li><a href="portfolio.html">Portfolio</a></li></ul>
       </nav>
 
       <div class="header-tools">
@@ -100,7 +102,8 @@
       </ul>
       <p class="muted" style="margin-top:1.5rem">Ein Klick auf „E-Mail“ öffnet dein E-Mail-Programm. Über diese Website selbst werden keine Nachrichten verschickt.</p>
     </section>
-  </main>
+  <section class="section wrap"><h2>Nachricht vorbereiten</h2><p>Schreibe hier deinen Entwurf und öffne ihn anschließend in deinem E-Mail-Programm. Die Website selbst verschickt und speichert keine Nachricht.</p><form id="contact-draft" class="portfolio-card" hidden><label for="draft-subject">Betreff</label><input id="draft-subject" class="portfolio-input" maxlength="160" required><label for="draft-message">Nachricht</label><textarea id="draft-message" class="portfolio-input" rows="5" maxlength="3000" required></textarea><button type="submit" class="btn">E-Mail-Entwurf öffnen</button></form></section>
+</main>
 
   <!-- ===== FOOTER (auf allen Seiten gleich) ===== -->
   <footer class="site-footer">

@@ -34,6 +34,8 @@
       } catch (e) {}
     })();
   </script>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#132c4b">
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Skip to content</a>
@@ -52,7 +54,7 @@
           <li><a href="projects.html">Projects</a></li>
           <li><a href="interests.html">Interests</a></li>
           <li><a href="contact.html">Contact</a></li>
-        </ul>
+        <li><a href="portfolio.html">Portfolio</a></li></ul>
       </nav>
 
       <div class="header-tools">
@@ -75,54 +77,54 @@
     </header>
 
     <section class="section section--tight wrap" aria-label="Timeline">
-      <ol class="track">
-        <li class="track__stop">
+      <div class="track-filter" hidden role="group" aria-label="Filter career stops"><button type="button" class="tool-btn" data-track-filter="all" aria-pressed="true">All</button><button type="button" class="tool-btn" data-track-filter="school" aria-pressed="false">School</button><button type="button" class="tool-btn" data-track-filter="practice" aria-pressed="false">Practical experience</button><button type="button" class="tool-btn" data-track-filter="volunteer" aria-pressed="false">Volunteer service</button><button type="button" class="tool-btn" data-track-filter="training" aria-pressed="false">Training</button></div><ol class="track">
+        <li class="track__stop" data-category="school">
           <span class="track__date">2021 – 2025</span>
           <span class="track__type">School</span>
           <h2 class="h3-size">Best-Sabel-Oberschule</h2>
-          <p class="track__place">Berlin</p>
-          <p>Qualification: Berufsbildungsreife (BBR), a vocational school-leaving certificate.</p>
+          <p class="track__place">Berlin</p><details open><summary>Details</summary>
+          <p>Qualification: Berufsbildungsreife (BBR), a vocational school-leaving certificate.</p></details>
         </li>
-        <li class="track__stop">
+        <li class="track__stop" data-category="practice">
           <span class="track__date">11/2023 – 02/2024</span>
           <span class="track__type">Practical insight</span>
           <h2 class="h3-size">Track construction, civil and mechanical engineering</h2>
-          <p class="track__place">BUG Verkehrsbau SE</p>
-          <p>Insight into work on construction sites and with machinery. Another practical week followed in summer 2024.</p>
+          <p class="track__place">BUG Verkehrsbau SE</p><details open><summary>Details</summary>
+          <p>Insight into work on construction sites and with machinery. Another practical week followed in summer 2024.</p></details>
         </li>
-        <li class="track__stop">
+        <li class="track__stop" data-category="practice">
           <span class="track__date">12/2024 – 02/2025</span>
           <span class="track__type">Internship</span>
           <h2 class="h3-size">Kitchen</h2>
-          <p class="track__place">Mellowpark</p>
-          <p>Working in the kitchen – carefully, cleanly and as part of a team.</p>
+          <p class="track__place">Mellowpark</p><details open><summary>Details</summary>
+          <p>Working in the kitchen – carefully, cleanly and as part of a team.</p></details>
         </li>
-        <li class="track__stop">
+        <li class="track__stop" data-category="practice">
           <span class="track__date">03/2025 – 06/2025</span>
           <span class="track__type">Internship</span>
           <h2 class="h3-size">Woodworking</h2>
-          <p class="track__place">Mellowpark</p>
-          <p>Hands-on craft work with wood.</p>
+          <p class="track__place">Mellowpark</p><details open><summary>Details</summary>
+          <p>Hands-on craft work with wood.</p></details>
         </li>
-        <li class="track__stop">
+        <li class="track__stop" data-category="volunteer">
           <span class="track__date">09/2025 – 08/2026</span>
           <span class="track__type">Internship and Federal Volunteer Service</span>
           <h2 class="h3-size">Leisure centre for children and young people</h2>
-          <p class="track__place">Landhaus Rosenthal, Berlin</p>
-          <p>Running the café on my own, activities with children, helping at events, small repairs and showing new interns the ropes.</p>
+          <p class="track__place">Landhaus Rosenthal, Berlin</p><details open><summary>Details</summary>
+          <p>Running the café on my own, activities with children, helping at events, small repairs and showing new interns the ropes.</p></details>
         </li>
-        <li class="track__stop is-current">
+        <li class="track__stop is-current" data-category="training">
           <span class="track__date">since 2026</span>
           <span class="track__type">Training, first year</span>
           <h2 class="h3-size">Social pedagogical assistant</h2>
-          <p class="track__place">Berufliche Schule für Sozialwesen Pankow</p>
-          <p>Training in progress – this is where I'm learning the professional groundwork for working with children and young people.</p>
+          <p class="track__place">Berufliche Schule für Sozialwesen Pankow</p><details open><summary>Details</summary>
+          <p>Training in progress – this is where I'm learning the professional groundwork for working with children and young people.</p></details>
         </li>
       </ol>
     </section>
 
     <section class="section wrap" aria-labelledby="cv">
-      <h2 id="cv">CV</h2>
+      <h2 id="cv">CV</h2><p><a class="btn" href="portfolio.html#lebenslauf">Open short CV</a></p>
       <!-- CV PLACEHOLDER: see the comment on about.html and README.md.
            Replace later with: <p><a class="btn btn--ghost" href="../assets/docs/lebenslauf.pdf">View CV (PDF)</a></p> -->
       <div class="note">
