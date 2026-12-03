@@ -1,7 +1,7 @@
 {
-  "enabled": true,
-  "start": "2026-12-03T23:34:00.000Z",
-  "end": "2026-12-04T23:34:00.000Z",
+  "enabled": false,
+  "start": null,
+  "end": null,
   "automatic": true,
   "message": "Ich aktualisiere meine Website. Vielen Dank für dein Verständnis.",
   "messageEn": "I'm updating my website. Thank you for your understanding."
