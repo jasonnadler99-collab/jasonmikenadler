@@ -968,3 +968,10 @@ main { display: block; }
 .ambient-toggle:hover{border-color:var(--c-accent)}
 body:has(.ambient-toggle){padding-bottom:4rem}
 @media print{.ambient-toggle{display:none!important}body{padding-bottom:0!important}}
+
+/* Music invitation: clear purpose and compact on small screens. */
+.ambient-panel{position:fixed;right:max(.8rem,env(safe-area-inset-right));bottom:max(.8rem,env(safe-area-inset-bottom));z-index:45;display:grid;gap:.35rem;max-width:calc(100vw - 1.6rem);padding:.65rem;background:var(--c-bg);color:var(--c-ink);border:1px solid var(--c-line);border-radius:14px;box-shadow:0 4px 20px #0002}
+.ambient-hint{font-size:.76rem;line-height:1.35;color:var(--c-muted);padding-inline:.25rem;text-align:center}
+.ambient-panel .ambient-toggle{position:static;box-shadow:none;width:100%;text-align:center}
+body:has(.ambient-panel){padding-bottom:7rem}
+@media print{.ambient-panel{display:none!important}}
