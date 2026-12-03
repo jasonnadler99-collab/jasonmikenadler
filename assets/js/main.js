@@ -152,8 +152,11 @@ var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hid
   var chordIndex=0;
   var button=document.createElement("button");
   button.type="button";button.className="ambient-toggle";button.setAttribute("aria-pressed","false");
-  function label(){button.textContent=playing?(en?"Music on":"Musik an"):(en?"Music off":"Musik aus");button.title=playing?(en?"Turn background music off":"Hintergrundmusik ausschalten"):(en?"Turn background music on":"Hintergrundmusik einschalten");button.setAttribute("aria-label",button.title);button.setAttribute("aria-pressed",String(playing));}
-  label();document.body.appendChild(button);
+  function label(){button.textContent=playing?(en?"Turn background music off":"Hintergrundmusik ausschalten"):(en?"Turn background music on":"Hintergrundmusik einschalten");button.title=playing?(en?"Turn background music off":"Hintergrundmusik ausschalten"):(en?"Turn background music on":"Hintergrundmusik einschalten");button.setAttribute("aria-label",button.title);button.setAttribute("aria-pressed",String(playing));}
+  label();
+  var panel=document.createElement("aside");panel.className="ambient-panel";panel.setAttribute("aria-label",en?"Optional background music":"Optionale Hintergrundmusik");
+  var hint=document.createElement("span");hint.className="ambient-hint";hint.textContent=en?"Relax with soft ambient sounds":"Entspannen mit sanften Ambient-Klängen";
+  panel.appendChild(hint);panel.appendChild(button);document.body.appendChild(panel);
   function note(midi,at,duration,volume,type){
     var osc=ctx.createOscillator(),gain=ctx.createGain(),v={osc:osc,gain:gain};
     voices.add(v);osc.type=type;osc.frequency.value=440*Math.pow(2,(midi-69)/12);
@@ -181,4 +184,10 @@ var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hid
   });
   document.addEventListener("visibilitychange",function(){if(document.hidden)stop();});
   window.addEventListener("pagehide",stop);
+})();
+
+/* Consistent navigation on existing pages, even where markup predates the portfolio. */
+(function(){
+  var nav=document.querySelector(".main-nav ul");
+  if(nav&&!nav.querySelector('a[href="portfolio.html"]')){var li=document.createElement("li"),a=document.createElement("a");a.href="portfolio.html";a.textContent="Portfolio";li.appendChild(a);nav.appendChild(li);}
 })();
