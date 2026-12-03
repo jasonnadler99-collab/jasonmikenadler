@@ -142,48 +142,69 @@ filters.forEach(function(button){button.addEventListener("click",function(){var 
 var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hidden=false;
 })();
 
-/* Optional original ambient background music: no audio files or external services. */
+
+/* Optional music player. Recordings: Kevin MacLeod, CC BY 4.0, unchanged. */
 (function(){
   "use strict";
-  var Audio=window.AudioContext||window.webkitAudioContext;
-  if(!Audio)return;
-  var en=document.documentElement.lang==="en",ctx=null,master=null,timer=null,playing=false,pending=false,generation=0,voices=new Set();
-  var chords=[[48,55,60,64,67],[45,52,57,60,64],[41,48,53,57,60],[43,50,55,59,62]];
-  var chordIndex=0;
-  var button=document.createElement("button");
-  button.type="button";button.className="ambient-toggle";button.setAttribute("aria-pressed","false");
-  function label(){button.textContent=playing?(en?"Turn background music off":"Hintergrundmusik ausschalten"):(en?"Turn background music on":"Hintergrundmusik einschalten");button.title=playing?(en?"Turn background music off":"Hintergrundmusik ausschalten"):(en?"Turn background music on":"Hintergrundmusik einschalten");button.setAttribute("aria-label",button.title);button.setAttribute("aria-pressed",String(playing));}
-  label();
-  var panel=document.createElement("aside");panel.className="ambient-panel";panel.setAttribute("aria-label",en?"Optional background music":"Optionale Hintergrundmusik");
-  var hint=document.createElement("span");hint.className="ambient-hint";hint.textContent=en?"Relax with soft ambient sounds":"Entspannen mit sanften Ambient-Klängen";
-  panel.appendChild(hint);panel.appendChild(button);document.body.appendChild(panel);
-  function note(midi,at,duration,volume,type){
-    var osc=ctx.createOscillator(),gain=ctx.createGain(),v={osc:osc,gain:gain};
-    voices.add(v);osc.type=type;osc.frequency.value=440*Math.pow(2,(midi-69)/12);
-    gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(volume,at+Math.min(1.7,duration/3));gain.gain.setValueAtTime(volume,at+duration*.55);gain.gain.linearRampToValueAtTime(0,at+duration);
-    osc.connect(gain);gain.connect(master);osc.onended=function(){voices.delete(v);osc.disconnect();gain.disconnect();};osc.start(at);osc.stop(at+duration+.03);
-  }
-  function phrase(){
-    if(!playing)return;var at=ctx.currentTime+.08,chord=chords[chordIndex++%chords.length];
-    chord.slice(0,4).forEach(function(n,i){note(n,at+i*.13,7.7,.045,"sine");});
-    [chord[4]+12,chord[2]+12,chord[3]+12].forEach(function(n,i){note(n,at+1.4+i*1.65,2.4,.018,"sine");});
+  var en=document.documentElement.lang==="en",t=function(de,eng){return en?eng:de;};
+  var tracks=[
+    {title:"Clear Air",file:"Clear Air (ISRC USUAN1100626).mp3",isrc:"USUAN1100626",genre:t("Akustik · Gitarre & Klavier","Acoustic · guitar & piano")},
+    {title:"Sunshine",file:"Sunshine (ISRC USUAN1100517).mp3",isrc:"USUAN1100517",genre:t("Entspannter Pop","Relaxed pop")},
+    {title:"Somewhere Sunny (ver 2)",file:"Somewhere Sunny (ver 2) (ISRC USUAN1100567).mp3",isrc:"USUAN1100567",genre:t("Akustisches Gitarrenduo","Acoustic guitar duo")},
+    {title:"Chill Wave",file:"Chill Wave (ISRC USUAN1600048).mp3",isrc:"USUAN1600048",genre:"Chillwave · Groove"}
+  ];
+  var index=0,active=false,audio=null,request=0;
+  var panel=document.createElement("aside");panel.className="ambient-panel music-player";panel.setAttribute("aria-label",t("Optionale Hintergrundmusik","Optional background music"));
+  function el(tag,cls,content){var node=document.createElement(tag);node.className=cls||"";node.textContent=content||"";return node;}
+  var heading=el("strong","music-heading",t("Musik zum Entspannen","Music to relax to"));
+  var title=el("span","music-title");
+  var status=el("span","ambient-hint");status.setAttribute("role","status");
+  var notice=el("span","music-notice",t("Wiedergabe über Wikimedia Commons erst nach deinem Klick.","Streams from Wikimedia Commons only after you click."));
+  var controls=el("div","music-controls");
+  var prev=el("button","tool-btn music-skip","‹"),next=el("button","tool-btn music-skip","›"),play=el("button","ambient-toggle");
+  [prev,next,play].forEach(function(b){b.type="button";});
+  prev.setAttribute("aria-label",t("Vorheriger Titel","Previous track"));next.setAttribute("aria-label",t("Nächster Titel","Next track"));
+  prev.title=prev.getAttribute("aria-label");next.title=next.getAttribute("aria-label");
+  controls.append(prev,play,next);
+  var credits=el("div","music-credits");
+  var artist=el("a","","Kevin MacLeod"),license=el("a","","CC BY 4.0");
+  artist.target=license.target="_blank";artist.rel=license.rel="noopener noreferrer";license.href="https://creativecommons.org/licenses/by/4.0/";
+  credits.append(artist,document.createTextNode(" · "),license);
+  var detail=el("div","music-extra");
+  var volumeLabel=el("label","",t("Lautstärke","Volume"));
+  var volume=el("input");volume.type="range";volume.min="0";volume.max="1";volume.step=".05";volume.value=".25";volume.id="background-volume";volumeLabel.htmlFor=volume.id;
+  detail.append(volumeLabel,volume);
+  panel.append(heading,title,controls,detail,status,credits,notice);document.body.appendChild(panel);
+  function render(){
+    var track=tracks[index];title.textContent=track.title+" · "+(index+1)+"/"+tracks.length;
+    artist.href="https://incompetech.com/music/royalty-free/index.html?isrc="+track.isrc;
+    play.textContent=active?t("Musik aus","Music off"):t("Musik einschalten","Play music");
+    play.setAttribute("aria-pressed",String(active));play.setAttribute("aria-label",active?t("Hintergrundmusik ausschalten","Turn background music off"):t("Hintergrundmusik einschalten","Turn background music on"));
+    status.textContent=track.genre;
   }
   function stop(){
-    generation++;playing=false;pending=false;clearInterval(timer);timer=null;
-    if(ctx&&master){var now=ctx.currentTime;master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(0,now,.08);voices.forEach(function(v){try{v.osc.stop(now+.35);}catch(e){}});}
-    label();
+    request++;active=false;
+    if(audio){var old=audio;audio=null;old.pause();old.removeAttribute("src");old.load();}
+    render();
   }
-  button.addEventListener("click",async function(){
-    if(playing||pending){stop();return;}
-    pending=true;var token=++generation;
-    try{
-      if(!ctx){ctx=new Audio();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);}
-      await ctx.resume();if(token!==generation)return;
-      pending=false;playing=true;chordIndex=0;var now=ctx.currentTime;master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(.42,now,.2);phrase();timer=setInterval(phrase,7000);label();
-    }catch(e){stop();}
-  });
-  document.addEventListener("visibilitychange",function(){if(document.hidden)stop();});
+  function start(){
+    stop();var token=++request;var track=tracks[index];active=true;render();status.textContent=t("Titel wird geladen …","Loading track …");
+    var player=new Audio();audio=player;player.preload="none";player.volume=Number(volume.value);
+    var file=track.file.replace(/ /g,"_");
+    player.src="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file);
+    function fail(){if(token!==request)return;stop();status.textContent=t("Titel konnte nicht geladen werden. Erneut versuchen oder weiterspringen.","Track unavailable. Try again or skip.");}
+    player.addEventListener("playing",function(){if(token===request)render();});
+    player.addEventListener("error",fail);
+    player.addEventListener("ended",function(){if(token===request){index=(index+1)%tracks.length;start();}});
+    try{var promise=player.play();if(promise&&promise.catch)promise.catch(fail);}catch(e){fail();}
+  }
+  function skip(delta){var wasActive=active;index=(index+delta+tracks.length)%tracks.length;if(wasActive)start();else render();}
+  play.addEventListener("click",function(){if(active)stop();else start();});
+  next.addEventListener("click",function(){skip(1);});prev.addEventListener("click",function(){skip(-1);});
+  volume.addEventListener("input",function(){if(audio)audio.volume=Number(volume.value);});
+  document.addEventListener("visibilitychange",function(){if(document.hidden&&active)stop();});
   window.addEventListener("pagehide",stop);
+  render();
 })();
 
 /* Consistent navigation on existing pages, even where markup predates the portfolio. */
