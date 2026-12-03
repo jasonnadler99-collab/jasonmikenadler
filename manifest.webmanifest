@@ -1,12 +1,12 @@
 {
   "name": "Jason Mike Nadler",
-  "short_name": "JN Portfolio",
+  "short_name": "Jason Nadler",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#132c4b",
+  "background_color": "#faf9f6",
+  "theme_color": "#315b50",
   "icons": [
     {
       "src": "assets/icons/app.svg",

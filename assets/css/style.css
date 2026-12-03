@@ -1061,7 +1061,7 @@ h3{font-size:1.3rem}
 .track__type{padding:0;border:0;border-radius:0;font-size:.85rem}
 .track-filter .tool-btn{border:1px solid var(--c-line)}
 .track__stop details{margin-top:.25rem}
-.contact-list a{grid-template-columns:2rem minmax(0,1fr)}
+.contact-list a{grid-template-columns:minmax(0,1fr);gap:.2rem;padding:1rem 0}.contact-list strong,.contact-list span{min-width:0}
 .legal{max-width:calc(var(--text-width) + 2 * var(--gutter));margin-inline:auto}
 .legal p{max-width:100%}
 .legal .note{background:transparent;border-left:2px solid var(--c-line);padding:.6rem 1rem;font-size:.9rem;color:var(--c-muted)}
@@ -1080,3 +1080,8 @@ body:has(.music-player){padding-bottom:10rem}
 @media(max-width:860px){.hero__grid,.page-intro .split{grid-template-columns:1fr;gap:1.5rem}.hero__portrait{justify-self:start;max-width:17rem}.page-intro .split .photo{max-width:16rem}.site-footer__grid{grid-template-columns:1fr 1fr}.site-footer__grid>div:first-child{grid-column:span 2}}
 @media(max-width:560px){.site-header__inner{gap:.4rem}.brand{font-size:1.1rem}.hero h1{font-size:clamp(2.6rem,10vw,3.8rem)}.hero{padding-top:2.5rem;padding-bottom:2.5rem}.hero__portrait{max-width:14rem}.page-intro{padding-block:2.5rem 1.5rem}.skill-list,.interest-grid,.cv-list,.site-footer__grid{grid-template-columns:1fr}.site-footer__grid>div:first-child{grid-column:auto}.cv-list{row-gap:.2rem}.cv-list dd{margin-bottom:.6rem}.section-links{gap:.5rem 1rem}.music-player{width:min(15.5rem,calc(100vw - 1.6rem))}.music-player .music-credits{font-size:.65rem}}
 @media print{body:has(.music-player){padding-bottom:0!important}.section-links,.music-player{display:none!important}.cv-list{grid-template-columns:1fr 2.7fr}.cv-sheet{padding:0;border:0}}
+
+/* Keep the player compact and controls accessible on narrow screens. */
+.music-controls{grid-template-columns:44px minmax(0,1fr) 44px}
+.music-controls .music-skip,.music-controls .ambient-toggle{min-height:44px;height:44px}
+@media(max-width:560px){.main-nav .tool-btn{min-height:44px}.hero__portrait{max-width:min(100%,14rem)}.contact-list a{overflow-wrap:anywhere}}
