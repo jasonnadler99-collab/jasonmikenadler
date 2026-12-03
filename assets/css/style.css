@@ -49,7 +49,7 @@
   --text-width: 38rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
 
-  --radius: 4px;
+  --radius: 10px;
   --header-height: 4.25rem;
   --ease: cubic-bezier(.2, .7, .2, 1);
 
@@ -808,9 +808,9 @@ main { display: block; }
 /* 12. BILDSCHIRMGRÖSSEN -------------------------------------------------- */
 
 /* Tablets & kleine Laptops: Navigation wird zum Menü */
-@media (max-width: 1000px) {
-  .js .menu-toggle { display: inline-flex; gap: 0.4rem; }
-  .js .main-nav {
+@media (max-width: 1120px) {
+  .menu-ready .menu-toggle { display: inline-flex; gap: 0.4rem; }
+  .menu-ready .main-nav {
     position: absolute;
     left: 0; right: 0;
     top: 100%;
@@ -818,17 +818,17 @@ main { display: block; }
     border-bottom: 1px solid var(--c-line);
     display: none;
   }
-  .js .main-nav.is-open { display: block; }
-  .js .main-nav ul {
+  .menu-ready .main-nav.is-open { display: block; }
+  .menu-ready .main-nav ul {
     flex-direction: column;
     padding: var(--space-1) var(--gutter) var(--space-3);
   }
-  .js .main-nav a { padding: 0.8rem 0; font-size: 1.1rem; border-bottom: 1px solid var(--c-line); }
-  .js .main-nav a[aria-current="page"] { box-shadow: none; font-weight: 700; }
+  .menu-ready .main-nav a { padding: 0.8rem 0; font-size: 1.1rem; border-bottom: 1px solid var(--c-line); }
+  .menu-ready .main-nav a[aria-current="page"] { box-shadow: none; font-weight: 700; }
 
   /* ohne JavaScript: Navigation einfach unter dem Namen umbrechen */
-  html:not(.js) .site-header__inner { flex-wrap: wrap; padding: 0.5rem 0; }
-  html:not(.js) .main-nav { order: 3; width: 100%; }
+  html:not(.menu-ready) .site-header__inner { flex-wrap: wrap; padding-block: 0.5rem; }
+  html:not(.menu-ready) .main-nav { order: 3; width: 100%; }
 }
 
 @media (max-width: 860px) {
@@ -886,3 +886,49 @@ main { display: block; }
 
 /* Überschriften in der Zeitleiste (semantisch h2, optisch kleiner) */
 .track__stop .h3-size { font-size: 1.3rem; margin-bottom: 0.35rem; }
+
+/* 13. Feinschliff: lesbare Oberflächen und robuste mobile Navigation */
+.hero__grid { align-items: center; }
+.hero__hello {
+  color: var(--c-accent);
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+}
+.hero__portrait {
+  position: relative;
+  padding: .5rem;
+  border: 1px solid var(--c-line);
+  border-radius: calc(var(--radius) + .5rem);
+  background: var(--c-surface);
+}
+.hero__portrait .photo { border-radius: var(--radius); }
+.interest-strip, .interest-grid {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.contact-band { border: 1px solid var(--c-line); }
+.site-footer a { overflow-wrap: anywhere; }
+.main-nav a:hover { background: var(--c-accent-soft); }
+.main-nav a[aria-current="page"] { font-weight: 600; }
+@media (max-width: 1120px) {
+  .menu-ready .main-nav {
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 860px) {
+  .hero__portrait { width: min(100%, 22rem); }
+}
+@media (max-width: 560px) {
+  .site-header__inner { gap: .5rem; }
+  .header-tools { flex: 0 0 auto; gap: .25rem; }
+  .brand { white-space: normal; min-width: 0; overflow-wrap: anywhere; }
+  .hero h1 { font-size: clamp(2.4rem, 11vw, 3.75rem); }
+  .route li:last-child { padding-bottom: 0; }
+}
+@media (hover: none) {
+  .project:hover { transform: none; }
+}
