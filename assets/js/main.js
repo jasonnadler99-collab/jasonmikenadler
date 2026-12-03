@@ -89,7 +89,7 @@ function initPortfolioPage(){
 
     // Menü schließen, wenn das Fenster wieder breit wird
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 1120) closeMenu();
+      if (window.innerWidth > 1050) closeMenu();
     }, {signal: signal});
     // Erst nach erfolgreicher Einrichtung das Menü auf kleinen Geräten einklappen.
     root.classList.add("menu-ready");
@@ -150,11 +150,6 @@ var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hid
 })();
 
 
-/* Consistent navigation on existing pages, even where markup predates the portfolio. */
-(function(){
-  var nav=document.querySelector(".main-nav ul");
-  if(nav&&!nav.querySelector('a[href="portfolio.html"]')){var li=document.createElement("li"),a=document.createElement("a");a.href="portfolio.html";a.textContent="Portfolio";li.appendChild(a);nav.appendChild(li);}
-})();
 
 (function(){
  var form=document.getElementById("contact-draft");
@@ -186,7 +181,7 @@ initPortfolioPage();
   function saveState(){try{sessionStorage.setItem(stateKey,JSON.stringify({index:index,active:active,time:audio&&Number.isFinite(audio.currentTime)?audio.currentTime:0}));}catch(e){}}
   var panel=document.createElement("aside");panel.className="ambient-panel music-player";panel.setAttribute("aria-label",t("Optionale Hintergrundmusik","Optional background music"));
   function el(tag,cls,content){var node=document.createElement(tag);node.className=cls||"";node.textContent=content||"";return node;}
-  var heading=el("strong","music-heading",t("Musik zum Entspannen","Music to relax to"));
+  var heading=el("strong","music-heading",t("Hintergrundmusik","Background music"));
   var title=el("span","music-title");
   var status=el("span","ambient-hint");status.setAttribute("role","status");
   var notice=el("span","music-notice",t("Frei nutzbare Musik · startet erst nach deinem Klick.","Free-to-use music · starts only after you click."));
@@ -200,13 +195,13 @@ initPortfolioPage();
   var artist=el("a","","AERIS MUSIC"),license=el("a","","CC0 1.0");
   artist.target=license.target="_blank";artist.rel=license.rel="noopener noreferrer";license.href="https://creativecommons.org/publicdomain/zero/1.0/";
   credits.append(artist,document.createTextNode(" · "),license);
-  panel.append(heading,title,controls,status,credits,notice);document.body.appendChild(panel);
+  panel.append(heading,title,controls,status,credits);document.body.appendChild(panel);
   function render(){
     var track=tracks[index];title.textContent=track.title+" · "+(index+1)+"/"+tracks.length;
     artist.href=new URL("assets/music/CREDITS.md",root).href;
     play.textContent=active?t("Musik aus","Music off"):t("Musik einschalten","Play music");
     play.setAttribute("aria-pressed",String(active));play.setAttribute("aria-label",active?t("Hintergrundmusik ausschalten","Turn background music off"):t("Hintergrundmusik einschalten","Turn background music on"));
-    status.textContent=track.genre[en?1:0];
+    status.textContent="";
   }
   function stop(preserve){
     request++;active=false;
@@ -297,7 +292,9 @@ initPortfolioPage();
     var link=target&&target.closest("a[href]");
     if(!link||link.hasAttribute("download")||(link.target&&link.target!=="_self"))return;
     var url=new URL(link.getAttribute("href"),location.href);
-    if(!supported(url)||samePath(url,new URL(location.href)))return;
+    if(!supported(url))return;
+    if(samePath(url,new URL(location.href))&&url.hash)return;
+    if(url.href===location.href)return;
     event.preventDefault();navigate(url,true);
   },true);
   window.addEventListener("popstate",function(){var url=new URL(location.href);if(samePath(url,current)){if(pending){pending.abort();pending=null;}current=url;scrollToHash(url);return;}if(supported(url))navigate(url,false);else location.reload();});

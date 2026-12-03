@@ -7,23 +7,19 @@
   <meta name="description" content="Projekte von Jason Mike Nadler, darunter die selbst entwickelte Lern- und Quizwebsite Prüfstand.">
   <meta name="author" content="Jason Mike Nadler">
 
-  <!-- Sprachversionen dieser Seite -->
-  <link rel="alternate" hreflang="de" href="projekte.html">
-  <link rel="alternate" hreflang="en" href="en/projects.html">
+  <link rel="alternate" hreflang="de" href="https://jasonmikenadler.com/projekte.html">
+  <link rel="alternate" hreflang="en" href="https://jasonmikenadler.com/en/projects.html">
 
-  <!-- Vorschau beim Teilen (Open Graph).
-       TODO nach der Veröffentlichung: "og:image" durch die vollständige Adresse ersetzen,
-       z. B. https://DEIN-NAME.github.io/DEIN-REPO/assets/images/og-vorschau.png -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jasonmikenadler.com/projekte.html">
   <meta property="og:title" content="Projekte – Jason Mike Nadler">
   <meta property="og:description" content="Projekte von Jason Mike Nadler, darunter die selbst entwickelte Lern- und Quizwebsite Prüfstand.">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:image" content="assets/images/og-vorschau.png">
+  <meta property="og:image" content="https://jasonmikenadler.com/assets/images/og-vorschau.png">
 
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=23">
+  <link rel="stylesheet" href="assets/css/style.css?v=24">
 
-  <!-- Setzt den gespeicherten Hell/Dunkel-Modus sofort, damit die Seite nicht kurz "aufblitzt" -->
   <script>
     (function () {
       var root = document.documentElement;
@@ -35,12 +31,12 @@
     })();
   </script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#132c4b">
+<meta name="theme-color" content="#315b50">
+  <link rel="canonical" href="https://jasonmikenadler.com/projekte.html">
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
-  <!-- ===== KOPFBEREICH (auf allen Seiten gleich) ===== -->
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="index.html" aria-label="Jason Nadler – zur Startseite">Jason Nadler</a>
@@ -50,11 +46,10 @@
           <li><a href="index.html">Start</a></li>
           <li><a href="ueber-mich.html">Über mich</a></li>
           <li><a href="werdegang.html">Werdegang</a></li>
-          <li><a href="sozialpaedagogik.html">Sozialpädagogik</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
           <li><a href="projekte.html" aria-current="page">Projekte</a></li>
-          <li><a href="interessen.html">Interessen</a></li>
           <li><a href="kontakt.html">Kontakt</a></li>
-        <li><a href="portfolio.html">Portfolio</a></li></ul>
+        </ul>
       </nav>
 
       <div class="header-tools">
@@ -73,12 +68,12 @@
   <main id="inhalt">
     <header class="page-intro wrap">
       <h1>Projekte</h1>
-      <p class="lead">Dinge, die ich selbst gebaut habe. Den Anfang macht meine Lern- und Quizwebsite.</p>
+      <p class="lead">Eigene Websites und digitale Projekte.</p>
     </header>
 
     <section class="section section--tight wrap" aria-labelledby="pruefstand-title">
       <h2 id="pruefstand-title" class="visually-hidden">Prüfstand</h2>
-      <article class="project">
+      <article class="project project--simple">
         <div class="project__body">
           <p class="project__meta">Eigenes Webprojekt, umgesetzt mit HTML, CSS und JavaScript</p>
           <h3>Prüfstand</h3>
@@ -93,29 +88,18 @@
           </ul>
           <a class="btn" href="https://jasonnadler99-collab.github.io/pruefstand/index.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Projekt ansehen<span class="visually-hidden"> (öffnet in neuem Tab)</span></a>
         </div>
-        <div class="quiz-preview" role="img" aria-label="Illustration einer Quizfrage">
-          <div class="quiz-preview__bar"><span></span></div>
-          <p class="quiz-preview__q" aria-hidden="true">Darf man mit einem E-Scooter auf dem Gehweg fahren?</p>
-          <div class="quiz-preview__opt">Ja, wenn wenig los ist</div>
-          <div class="quiz-preview__opt is-picked">Nein, grundsätzlich nicht</div>
-          <div class="quiz-preview__opt">Nur mit Helm</div>
-          <p class="quiz-preview__caption" aria-hidden="true">Illustration im Stil eines Quiz – keine Bildschirmaufnahme der Website.</p>
-        </div>
-      </article>
+        </article>
     </section>
 
-    <!-- ===== WEITERE PROJEKTE =====
-         Neues Projekt hinzufügen: den ganzen <article class="project">…</article>-Block oben kopieren,
-         hier einfügen und Texte, Themen und Link anpassen. Anleitung in README.md. -->
-  </main>
+  <section class="section wrap" id="quiz"><h2>Kleine Web-Quiz-Demo</h2><p>Eine Beispielfrage zur Webentwicklung.</p><form id="portfolio-quiz" class="portfolio-card"><fieldset><legend>Welche Sprache beschreibt die Struktur einer Webseite?</legend><label><input type="radio" name="answer" value="html" required> HTML</label><label><input type="radio" name="answer" value="css"> CSS</label><label><input type="radio" name="answer" value="js"> JavaScript</label></fieldset><div class="btn-row"><button type="submit" class="btn">Antwort prüfen</button><button type="reset" class="btn btn--ghost">Zurücksetzen</button></div><p role="status" id="quiz-feedback"></p></form></section>
+</main>
 
-  <!-- ===== FOOTER (auf allen Seiten gleich) ===== -->
   <footer class="site-footer">
     <div class="wrap">
       <div class="site-footer__grid">
         <div>
           <p class="site-footer__name">Jason Mike Nadler</p>
-          <p class="muted">Persönliche Website von Jason Mike Nadler – Sozialpädagogik, Technik und praktische Projekte.</p>
+          <p class="muted">Sozialpädagogik · Technik · Berlin</p>
         </div>
         <div>
           <h2 class="visually-hidden">Kontakt</h2>
@@ -126,17 +110,19 @@
           </ul>
         </div>
         <div>
-          <h2 class="visually-hidden">Rechtliches</h2>
+          <h2 class="visually-hidden">Weitere Seiten</h2>
           <ul>
+            <li><a href="sozialpaedagogik.html">Sozialpädagogik</a></li>
+            <li><a href="interessen.html">Interessen</a></li>
             <li><a href="impressum.html">Impressum</a></li>
             <li><a href="datenschutz.html">Datenschutz</a></li>
           </ul>
         </div>
       </div>
-      <p class="site-footer__bottom">© <span data-year>2026</span> Jason Mike Nadler. Ohne Tracking, ohne Cookies.</p>
+      <p class="site-footer__bottom">© <span data-year>2026</span> Jason Mike Nadler.</p>
     </div>
   </footer>
 
-  <script src="assets/js/main-v23.js"></script>
+  <script src="assets/js/main-v24.js"></script>
 </body>
 </html>
