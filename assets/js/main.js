@@ -29,8 +29,12 @@
   }
 
   var themeButton = document.querySelector(".theme-toggle");
+  var themeMedia = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
   if (themeButton) {
     updateToggle(themeButton);
+    if (themeMedia && typeof themeMedia.addEventListener === "function") {
+      themeMedia.addEventListener("change", function () { updateToggle(themeButton); });
+    }
     themeButton.addEventListener("click", function () {
       var next = currentTheme() === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
@@ -60,6 +64,14 @@
       menuButton.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
+    // Außerhalb des Menüs oder auf einen Navigationslink klicken
+    document.addEventListener("click", function (event) {
+      if (!nav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+    });
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest && event.target.closest("a")) closeMenu();
+    });
+
     // Menü mit der Escape-Taste schließen
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && nav.classList.contains("is-open")) {
@@ -70,8 +82,10 @@
 
     // Menü schließen, wenn das Fenster wieder breit wird
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 1000) closeMenu();
+      if (window.innerWidth > 1120) closeMenu();
     });
+    // Erst nach erfolgreicher Einrichtung das Menü auf kleinen Geräten einklappen.
+    root.classList.add("menu-ready");
   }
 
   /* 3. Aktuelles Jahr ---------------------------------------------------- */
@@ -94,6 +108,7 @@
 
     Array.prototype.forEach.call(links, function (link) {
       link.addEventListener("click", function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         var thumb = link.querySelector("img");
         dialogImg.src = link.getAttribute("href");
