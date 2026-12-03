@@ -73,12 +73,12 @@
   <main id="inhalt">
     <header class="page-intro wrap">
       <h1>Projects</h1>
-      <p class="lead">Things I've built myself. First up is my learning and quiz website.</p>
+      <p class="lead">My websites and digital projects.</p>
     </header>
 
     <section class="section section--tight wrap" aria-labelledby="pruefstand-title">
       <h2 id="pruefstand-title" class="visually-hidden">Prüfstand</h2>
-      <article class="project">
+      <article class="project project--simple">
         <div class="project__body">
           <p class="project__meta">Personal web project, built with HTML, CSS and JavaScript</p>
           <h3>Prüfstand</h3>
@@ -93,22 +93,15 @@
           </ul>
           <a class="btn" href="https://jasonnadler99-collab.github.io/pruefstand/index.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>View project<span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
-        <div class="quiz-preview" role="img" aria-label="Illustration of a quiz question">
-          <div class="quiz-preview__bar"><span></span></div>
-          <p class="quiz-preview__q" aria-hidden="true">Are you allowed to ride an e-scooter on the pavement?</p>
-          <div class="quiz-preview__opt">Yes, if it's quiet</div>
-          <div class="quiz-preview__opt is-picked">No, as a general rule</div>
-          <div class="quiz-preview__opt">Only with a helmet</div>
-          <p class="quiz-preview__caption" aria-hidden="true">Quiz-style illustration – not a screenshot of the website.</p>
-        </div>
-      </article>
+        </article>
       <p class="muted" style="margin-top:1rem">Prüfstand itself is in German.</p>
     </section>
 
     <!-- ===== MORE PROJECTS =====
          To add a project: copy the whole <article class="project">…</article> block above,
          paste it here and change the texts, topics and link. Instructions in README.md. -->
-  </main>
+  <section class="section wrap" id="quiz"><h2>A short web quiz</h2><p>A sample question about web development.</p><form id="portfolio-quiz" class="portfolio-card"><fieldset><legend>Which language describes the structure of a webpage?</legend><label><input type="radio" name="answer" value="html" required> HTML</label><label><input type="radio" name="answer" value="css"> CSS</label><label><input type="radio" name="answer" value="js"> JavaScript</label></fieldset><div class="btn-row"><button type="submit" class="btn">Check answer</button><button type="reset" class="btn btn--ghost">Reset</button></div><p role="status" id="quiz-feedback"></p></form></section>
+</main>
 
   <!-- ===== FOOTER (auf allen Seiten gleich) ===== -->
   <footer class="site-footer">
