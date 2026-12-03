@@ -142,48 +142,37 @@ filters.forEach(function(button){button.addEventListener("click",function(){var 
 var filterBar=document.querySelector(".track-filter");if(filterBar)filterBar.hidden=false;
 })();
 
-/* Optional original ambient background music: no audio files or external services. */
+
+/* Optional local CC0 playlist. See assets/music/CREDITS.md. */
 (function(){
-  "use strict";
-  var Audio=window.AudioContext||window.webkitAudioContext;
-  if(!Audio)return;
-  var en=document.documentElement.lang==="en",ctx=null,master=null,timer=null,playing=false,pending=false,generation=0,voices=new Set();
-  var chords=[[48,55,60,64,67],[45,52,57,60,64],[41,48,53,57,60],[43,50,55,59,62]];
-  var chordIndex=0;
-  var button=document.createElement("button");
-  button.type="button";button.className="ambient-toggle";button.setAttribute("aria-pressed","false");
-  function label(){button.textContent=playing?(en?"Turn background music off":"Hintergrundmusik ausschalten"):(en?"Turn background music on":"Hintergrundmusik einschalten");button.title=playing?(en?"Turn background music off":"Hintergrundmusik ausschalten"):(en?"Turn background music on":"Hintergrundmusik einschalten");button.setAttribute("aria-label",button.title);button.setAttribute("aria-pressed",String(playing));}
-  label();
-  var panel=document.createElement("aside");panel.className="ambient-panel";panel.setAttribute("aria-label",en?"Optional background music":"Optionale Hintergrundmusik");
-  var hint=document.createElement("span");hint.className="ambient-hint";hint.textContent=en?"Relax with soft ambient sounds":"Entspannen mit sanften Ambient-Klängen";
-  panel.appendChild(hint);panel.appendChild(button);document.body.appendChild(panel);
-  function note(midi,at,duration,volume,type){
-    var osc=ctx.createOscillator(),gain=ctx.createGain(),v={osc:osc,gain:gain};
-    voices.add(v);osc.type=type;osc.frequency.value=440*Math.pow(2,(midi-69)/12);
-    gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(volume,at+Math.min(1.7,duration/3));gain.gain.setValueAtTime(volume,at+duration*.55);gain.gain.linearRampToValueAtTime(0,at+duration);
-    osc.connect(gain);gain.connect(master);osc.onended=function(){voices.delete(v);osc.disconnect();gain.disconnect();};osc.start(at);osc.stop(at+duration+.03);
-  }
-  function phrase(){
-    if(!playing)return;var at=ctx.currentTime+.08,chord=chords[chordIndex++%chords.length];
-    chord.slice(0,4).forEach(function(n,i){note(n,at+i*.13,7.7,.045,"sine");});
-    [chord[4]+12,chord[2]+12,chord[3]+12].forEach(function(n,i){note(n,at+1.4+i*1.65,2.4,.018,"sine");});
-  }
-  function stop(){
-    generation++;playing=false;pending=false;clearInterval(timer);timer=null;
-    if(ctx&&master){var now=ctx.currentTime;master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(0,now,.08);voices.forEach(function(v){try{v.osc.stop(now+.35);}catch(e){}});}
-    label();
-  }
-  button.addEventListener("click",async function(){
-    if(playing||pending){stop();return;}
-    pending=true;var token=++generation;
-    try{
-      if(!ctx){ctx=new Audio();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);}
-      await ctx.resume();if(token!==generation)return;
-      pending=false;playing=true;chordIndex=0;var now=ctx.currentTime;master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(.42,now,.2);phrase();timer=setInterval(phrase,7000);label();
-    }catch(e){stop();}
-  });
-  document.addEventListener("visibilitychange",function(){if(document.hidden)stop();});
-  window.addEventListener("pagehide",stop);
+"use strict";
+var en=document.documentElement.lang==="en",t=function(de,eng){return en?eng:de;};
+var tracks=[
+ {title:"Evergreen (Open Road)",file:"evergreen-open-road.mp3",style:t("Entspannter Pop","Mellow pop")},
+ {title:"Bedroom Window (Outlands)",file:"bedroom-window-outlands.mp3",style:"Lo-fi"},
+ {title:"Quiet Room",file:"quiet-room.mp3",style:"Ambient"}
+],index=0,request=0,playing=false,pending=false;
+var root=document.currentScript?new URL("../../",document.currentScript.src):new URL("/jasonmikenadler/",location.origin);
+var audio=new Audio();audio.preload="none";audio.volume=.22;
+var panel=document.createElement("aside");panel.className="ambient-panel";panel.setAttribute("aria-label",t("Hintergrundmusik","Background music"));
+var hint=document.createElement("span");hint.className="ambient-hint";hint.textContent=t("Dein Soundtrack beim Entdecken","Your soundtrack while exploring");
+var track=document.createElement("span");track.className="music-track";track.setAttribute("aria-live","polite");
+var buttons=document.createElement("div");buttons.className="music-controls";
+var play=document.createElement("button");play.type="button";play.className="ambient-toggle";
+var next=document.createElement("button");next.type="button";next.className="tool-btn music-next";next.textContent="⏭";next.title=t("Nächster Song","Next track");next.setAttribute("aria-label",next.title);
+var status=document.createElement("span");status.className="music-status";status.setAttribute("role","status");
+var credit=document.createElement("a");credit.href=new URL("assets/music/CREDITS.md",root).href;credit.className="music-credit";credit.textContent="AERIS MUSIC · CC0";
+function render(){track.textContent=tracks[index].title+" · "+tracks[index].style+" ("+(index+1)+"/"+tracks.length+")";play.textContent=(playing||pending)?t("Musik ausschalten","Turn music off"):t("Hintergrundmusik einschalten","Turn background music on");play.setAttribute("aria-pressed",String(playing));}
+function stop(){request++;playing=false;pending=false;audio.pause();render();}
+async function start(reset){var token=++request;pending=true;status.textContent="";render();try{var src=new URL("assets/music/"+tracks[index].file,root).href;if(audio.src!==src)audio.src=src;else if(reset)audio.currentTime=0;await audio.play();if(token!==request)return;pending=false;playing=true;render();}catch(e){if(token!==request)return;pending=false;playing=false;status.textContent=t("Musik konnte nicht starten. Erneut versuchen.","Could not start music. Try again.");render();}}
+function advance(){var resume=playing||pending;stop();index=(index+1)%tracks.length;audio.removeAttribute("src");audio.load();status.textContent="";render();if(resume)start(true);}
+play.addEventListener("click",function(){if(playing||pending)stop();else start(false);});
+next.addEventListener("click",advance);
+audio.addEventListener("ended",function(){if(playing)advance();});
+audio.addEventListener("error",function(){if(playing||pending){stop();status.textContent=t("Titel nicht verfügbar. Zum nächsten springen.","Track unavailable. Try the next track.");}});
+document.addEventListener("visibilitychange",function(){if(document.hidden)stop();});
+window.addEventListener("pagehide",stop);
+buttons.append(play,next);panel.append(hint,track,buttons,status,credit);document.body.appendChild(panel);render();
 })();
 
 /* Consistent navigation on existing pages, even where markup predates the portfolio. */
