@@ -960,3 +960,11 @@ main { display: block; }
 @media(min-width:1121px) and (max-width:1250px){.main-nav a{padding-inline:.35rem;font-size:.88rem}}
 @media(max-width:500px){.cv-list{grid-template-columns:1fr;gap:.25rem}.cv-list dd{margin-bottom:.65rem}}
 @media print{body{background:#fff!important;color:#000!important;font-size:11pt}.site-header,.site-footer,.skip-link{display:none!important}body.print-cv main>:not(#lebenslauf){display:none!important}body.print-cv #lebenslauf{padding:0;border:0}body.print-cv #lebenslauf>.btn-row{display:none}body.print-cv .cv-sheet{background:#fff;color:#000;border:0;padding:0}body.print-cv .cv-sheet *{color:#000!important}body.print-cv .cv-sheet a{display:none}.cv-list{break-inside:avoid}}
+
+/* Accessible, optional ambient audio control */
+.ambient-toggle{position:fixed;right:max(.8rem,env(safe-area-inset-right));bottom:max(.8rem,env(safe-area-inset-bottom));z-index:45;min-height:44px;padding:.65rem 1rem;border:1px solid var(--c-line);border-radius:999px;background:var(--c-bg);color:var(--c-ink);font:600 .85rem/1.2 var(--font-body);box-shadow:0 3px 16px #0002;cursor:pointer}
+.ambient-toggle::before{content:"♫";margin-right:.45rem}
+.ambient-toggle[aria-pressed=true]{background:var(--c-accent);color:var(--c-on-accent);border-color:var(--c-accent)}
+.ambient-toggle:hover{border-color:var(--c-accent)}
+body:has(.ambient-toggle){padding-bottom:4rem}
+@media print{.ambient-toggle{display:none!important}body{padding-bottom:0!important}}
