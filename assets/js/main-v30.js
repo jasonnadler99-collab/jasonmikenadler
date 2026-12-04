@@ -204,7 +204,7 @@ initPortfolioPage();
     render();if(!preserve)saveState();
   }
   function start(position){
-    if(window.SiteSettings&&!SiteSettings.get().features.music)return;
+    if(document.documentElement.dataset.maintenance==="on"||window.SiteSettings&&!SiteSettings.get().features.music)return;
     stop(true);var token=++request;var track=tracks[index];active=true;render();status.textContent=t("Titel wird geladen …","Loading track …");
     var player=new Audio();audio=player;player.preload="none";player.volume=.25;
     try{audioURL=URL.createObjectURL(new Blob([SiteLoFi.render(index)],{type:"audio/wav"}));player.src=audioURL;}catch(e){stop();status.textContent=t("Titel konnte nicht erzeugt werden.","Track could not be generated.");return;}
