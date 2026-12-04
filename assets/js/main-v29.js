@@ -236,7 +236,7 @@ initPortfolioPage();
   document.addEventListener("maintenance:active",function(){if(active)stop();});
   function syncMusic(){if(window.SiteSettings&&!SiteSettings.get().features.music&&active)stop();}
   document.addEventListener("site:settings",syncMusic);
-  if(saved&&saved.active){Promise.resolve(window.websiteMaintenanceReady).then(function(){if(document.documentElement.dataset.maintenance!=="on")start(saved.time);});}
+  if(saved&&saved.active){var restoreMusic=function(){Promise.all([window.websiteMaintenanceReady,window.SiteSettings&&SiteSettings.ready]).then(function(){if(document.documentElement.dataset.maintenance!=="on")start(saved.time);});};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",restoreMusic,{once:true});else restoreMusic();}
 })();
 
 
