@@ -29,3 +29,17 @@ html[data-maintenance="on"] .site-announcement{display:none!important}
 #maintenance-admin .cc-game .cc-target{background:var(--c-accent);color:var(--c-on-accent)}
 @media(max-width:480px){#maintenance-admin .cc-toolbar button,#maintenance-admin .cc-panel .admin-actions button{flex:1 1 9rem}#maintenance-admin .cc-viewport iframe{height:360px}}
 @media print{.site-announcement{display:none!important}}
+
+/* User-created palettes: independent light/dark colors, safe text and link contrast. */
+:root[data-custom-season]{--c-bg:var(--custom-light-bg);--c-surface:var(--custom-light-surface);--c-accent-soft:var(--custom-light-surface);--c-accent:var(--custom-light-accent);--c-on-accent:var(--custom-light-on);--c-ink:var(--custom-light-ink);--c-text:var(--custom-light-ink);--c-muted:var(--custom-light-muted);--season-edge:var(--custom-light-trim);--season-header:var(--custom-light-surface)}
+:root[data-custom-season][data-theme="dark"]{--c-bg:var(--custom-dark-bg);--c-surface:var(--custom-dark-surface);--c-accent-soft:var(--custom-dark-surface);--c-accent:var(--custom-dark-accent);--c-on-accent:var(--custom-dark-on);--c-ink:var(--custom-dark-ink);--c-text:var(--custom-dark-ink);--c-muted:var(--custom-dark-muted);--season-edge:var(--custom-dark-trim);--season-header:var(--custom-dark-surface)}
+@media(prefers-color-scheme:dark){:root[data-custom-season]:not([data-theme="light"]){--c-bg:var(--custom-dark-bg);--c-surface:var(--custom-dark-surface);--c-accent-soft:var(--custom-dark-surface);--c-accent:var(--custom-dark-accent);--c-on-accent:var(--custom-dark-on);--c-ink:var(--custom-dark-ink);--c-text:var(--custom-dark-ink);--c-muted:var(--custom-dark-muted);--season-edge:var(--custom-dark-trim);--season-header:var(--custom-dark-surface)}}
+:root[data-custom-season] .seasonal-band[data-kind]{background:var(--c-surface);color:var(--c-ink);border-color:var(--season-edge);--season-header:var(--c-surface)}
+:root[data-custom-season] .seasonal-band[data-kind] .seasonal-greeting{color:var(--c-ink)}
+:root[data-custom-season][data-season] .hero{background:radial-gradient(ellipse at 94% 7%,var(--c-accent-soft),transparent 58%)}
+#maintenance-admin .cc-colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.5rem 1rem;margin:.5rem 0 1rem}
+#maintenance-admin .cc-colors label{font-size:.84rem;margin:0}
+#maintenance-admin .cc-colors input[type=color]{width:100%;height:44px}
+#maintenance-admin .cc-palette-sample{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}
+#maintenance-admin .cc-palette-sample span{width:42px;height:29px;border:1px solid var(--c-line);border-radius:5px}
+@media print{:root[data-custom-season]{--c-bg:#fff;--c-surface:#fff;--c-accent-soft:#fff;--c-ink:#111;--c-text:#111;--c-muted:#333;--c-accent:#222}}
