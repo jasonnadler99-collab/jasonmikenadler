@@ -104,3 +104,27 @@ html[data-maintenance="on"] .seasonal-band,html[data-maintenance="on"] .extras-s
 /* Account for the festive strip when jumping to headings. */
 :root:is([data-season="advent"],[data-season="christmas"],[data-season="countdown"],[data-season="newyear"],[data-season="valentine"],[data-season="easter"],[data-season="birthday"],[data-season="halloween"]){scroll-padding-top:calc(var(--header-height) + 4rem)}
 @supports not (height:100dvh){dialog.lightbox{max-height:calc(100vh - 24px)}dialog.lightbox img{max-height:calc(100vh - 9rem)}}
+
+/* Distinct visual motifs for all seasons, not only the December holidays. */
+.seasonal-band:is([data-kind="winter"],[data-kind="spring"],[data-kind="summer"],[data-kind="autumn"],[data-kind="valentine"],[data-kind="easter"],[data-kind="birthday"],[data-kind="halloween"]){min-height:36px}
+.seasonal-motif{color:var(--motif-color);font-size:17px;line-height:1;align-self:center;opacity:.85;flex:none;transform:rotate(-12deg)}
+.seasonal-motif:nth-child(2n){transform:rotate(12deg);font-size:12px;opacity:.7}
+.seasonal-motif-egg{width:12px;height:16px;border-radius:52% 52% 45% 45%;background:repeating-linear-gradient(0deg,#eac4d7 0 4px,#f5e1a8 4px 7px,#b6cba3 7px 11px);border:1px solid var(--season-edge)}
+.seasonal-motif-balloon{position:relative;width:12px;height:15px;border-radius:50% 50% 46% 46%;background:var(--motif-color);margin-bottom:5px}
+.seasonal-motif-balloon:after{content:"";position:absolute;top:100%;left:50%;height:6px;border-left:1px solid currentColor}
+.seasonal-motif-leaf{width:13px;height:18px;border-radius:0 75% 0 75%;background:var(--motif-color);box-shadow:inset 1px 0 #fff4}
+.seasonal-motif-pumpkin{position:relative;width:20px;height:14px;border-radius:42%;background:#df9947;box-shadow:inset 5px 0 #ae6629,inset -5px 0 #ae6629}
+.seasonal-motif-pumpkin:before{content:"";position:absolute;top:-4px;left:45%;width:4px;height:5px;background:#a6b584;border-radius:1px}
+.seasonal-band[data-kind="halloween"] .seasonal-motif:not(.seasonal-motif-pumpkin){color:#f5ce92}
+:root[data-season="winter"] .hero{background:radial-gradient(ellipse at 92% 6%,var(--c-accent-soft),transparent 62%),linear-gradient(145deg,transparent 70%,#9fbdd41c)}
+:root[data-season="spring"] .hero{background:radial-gradient(ellipse at 95% 0%,#d692ad22,transparent 49%),radial-gradient(ellipse at 0% 100%,var(--c-accent-soft),transparent 47%)}
+:root[data-season="summer"] .hero{background:radial-gradient(ellipse at 97% 0%,#eac46d35,transparent 55%),radial-gradient(ellipse at 0% 100%,var(--c-accent-soft),transparent 45%)}
+:root[data-season="autumn"] .hero{background:radial-gradient(ellipse at 94% 5%,#b97d4430,transparent 54%),linear-gradient(130deg,transparent 60%,var(--c-accent-soft))}
+:root[data-season="valentine"] .hero{background:radial-gradient(ellipse at 92% 6%,var(--c-accent-soft),transparent 58%),linear-gradient(120deg,transparent 72%,#cb809c18)}
+:root[data-season="easter"] .hero{background:radial-gradient(ellipse at 95% 0%,#c6aedc35,transparent 52%),radial-gradient(ellipse at 0% 100%,#b7d5a620,transparent 45%)}
+:root[data-season="birthday"] .hero{background:radial-gradient(ellipse at 96% 5%,#edc87835,transparent 48%),linear-gradient(135deg,transparent 60%,var(--c-accent-soft))}
+:root[data-season="halloween"] .hero{background:radial-gradient(ellipse at 96% 0%,#c47d382d,transparent 50%),linear-gradient(135deg,transparent 62%,var(--c-accent-soft))}
+:root[data-season] .extras-dialog:not([data-kind="terminal"]) .extras-head{border-bottom-color:var(--season-edge)}
+:root[data-season] .extras-dialog:not([data-kind="terminal"]) .extras-log{background:var(--c-accent-soft)}
+:root:is([data-season="winter"],[data-season="spring"],[data-season="summer"],[data-season="autumn"]){scroll-padding-top:calc(var(--header-height) + 4rem)}
+@media(max-width:480px){.seasonal-motif:nth-child(2n){display:none}.seasonal-motif{font-size:13px}}

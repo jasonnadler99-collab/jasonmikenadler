@@ -192,3 +192,5 @@ Der regelbasierte Website-Assistent ist über die Fußzeile erreichbar. Er beant
 ### Saison-Design Version B
 
 Vom 1.–23. Dezember Adventsgestaltung mit statischer Lichterkette, Tannenzweig, warmen Farben und Schnee; 24.–26. Dezember festlicher Weihnachtsmodus; 27.–31. Dezember dunkelblauer Silvesterlook mit Sternen und Countdown; 1. Januar Neujahrsgruß mit Jahreszahl und sanftem Feuerwerk. Weitere Jahreszeiten und Anlässe haben eigene helle/dunkle Paletten. Dialoge, Lightbox und Verwaltung erhalten gemeinsame CSS-Stile; die Authentifizierung und Wartungslogik bleiben unberührt. Keine externen Ressourcen.
+
+Alle zwölf Kalenderzustände besitzen nun zusätzlich eigene Header-Motive und saisonale Grüße: Schneekristalle, Herzen, Blüten, Ostereier, Sonne, Ballons, Blätter, Kürbisse, Lichter oder Sterne. Die statischen Motive respektieren die dauerhafte Abschaltung; die Animationen bleiben bei reduzierter Bewegung aus.
