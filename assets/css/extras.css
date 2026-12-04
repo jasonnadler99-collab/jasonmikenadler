@@ -128,3 +128,13 @@ html[data-maintenance="on"] .seasonal-band,html[data-maintenance="on"] .extras-s
 :root[data-season] .extras-dialog:not([data-kind="terminal"]) .extras-log{background:var(--c-accent-soft)}
 :root:is([data-season="winter"],[data-season="spring"],[data-season="summer"],[data-season="autumn"]){scroll-padding-top:calc(var(--header-height) + 4rem)}
 @media(max-width:480px){.seasonal-motif:nth-child(2n){display:none}.seasonal-motif{font-size:13px}}
+
+/* Advent wreath: real calendar candles, static for reduced motion and accessibility. */
+.seasonal-band[data-kind="advent"],.seasonal-band[data-kind="christmas"]{gap:clamp(4px,1.8vw,15px);min-height:66px;padding:12px 12px 4px;flex-wrap:nowrap}
+.seasonal-advent-wreath{position:relative;z-index:1;display:block;flex:0 0 auto;width:110px;max-width:35%;line-height:0}
+.seasonal-advent-wreath svg{display:block;width:100%;height:auto;overflow:visible}
+.seasonal-advent-wreath .advent-flame{display:none}
+.seasonal-advent-wreath .is-lit .advent-flame{display:block;filter:drop-shadow(0 0 2px #ffc465) drop-shadow(0 0 4px #ffb34788)}
+.seasonal-band[data-kind="advent"] .seasonal-greeting,.seasonal-band[data-kind="christmas"] .seasonal-greeting{margin-top:0;min-width:0;overflow-wrap:anywhere}
+:root:is([data-season="advent"],[data-season="christmas"]){scroll-padding-top:calc(var(--header-height) + 6rem)}
+@media(max-width:480px){.seasonal-advent-wreath{width:88px}.seasonal-band[data-kind="advent"],.seasonal-band[data-kind="christmas"]{min-height:58px;padding-inline:8px}}
