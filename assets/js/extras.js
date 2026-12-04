@@ -6,7 +6,7 @@ function en(){return document.documentElement.lang==="en";}
 function t(de,eng){return en()?eng:de;}
 function blocked(){return document.documentElement.dataset.maintenance==="on"||document.documentElement.dataset.maintenance==="checking"||!!document.querySelector("#maintenance-admin[open]");}
 function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
-function link(path,label){var a=el("a","",label);a.href=new URL(path,root).href;return a;}
+function link(path,label){var a=el("a","",label);a.href=new URL(path,root).href;a.addEventListener("click",function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;if(path.endsWith("#abfahrtstafel")){var b=document.querySelector("#abfahrtstafel details");if(b)b.open=true;}if(dialog&&dialog.open)dialog.close();});return a;}
 function page(de,eng){return en()?"en/"+eng:de;}
 var topics=[
  {keys:["ausbildung","schule","sozialpädagog","sozialpadagog","training","school","education","pädagog","erzieher"],label:["Ausbildung","Training"],answer:["Jason macht seit dem 24. August 2026 die Ausbildung zum Sozialpädagogischen Assistenten an der Beruflichen Schule für Sozialwesen Pankow. Der Abschluss ist voraussichtlich am 28. Juni 2028.","Jason has been training as a social pedagogical assistant at Berufliche Schule für Sozialwesen Pankow since 24 August 2026. Expected completion: 28 June 2028."],path:["sozialpaedagogik.html","social-pedagogy.html"]},
