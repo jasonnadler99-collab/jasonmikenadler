@@ -329,7 +329,7 @@ initPortfolioPage();
   },true);
   window.addEventListener("popstate",function(event){
     var url=stored(event.state);
-    if(!url){if(location.hash==="#verwaltung")return;url=new URL(location.href);}
+    if(!url){if(location.hash==="#verwaltung"){store(current,false);return;}url=new URL(location.href);}
     if(!supported(url))return;
     if(samePage(url,current)){cancel();current=url;if(location.hash!=="#verwaltung")scrollToHash(url);return;}
     navigate(url,false);
