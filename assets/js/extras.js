@@ -71,7 +71,8 @@ document.addEventListener("portfolio:pagechange",function(){if(dialog&&dialog.op
 document.addEventListener("maintenance:active",function(){if(dialog&&dialog.open)dialog.close();stopSnow();clearEggs();updateSeason();});
 document.addEventListener("visibilitychange",updateSeason);
 window.addEventListener("storage",function(e){if(e.key===preferenceKey||e.key===null){try{seasonOff=localStorage.getItem(preferenceKey)==="off";}catch(e){}updateSeason();}});
-new MutationObserver(updateSeason).observe(document.documentElement,{attributes:true,attributeFilter:["data-maintenance"]});
+var lastMaintenance=document.documentElement.dataset.maintenance;
+new MutationObserver(function(){var next=document.documentElement.dataset.maintenance;if(next!==lastMaintenance){lastMaintenance=next;updateSeason();}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-maintenance"]});
 if(reduce.addEventListener)reduce.addEventListener("change",updateSeason);
 function ready(){decorate();setInterval(updateSeason,15000);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ready,{once:true});else ready();

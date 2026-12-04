@@ -100,3 +100,7 @@ dialog.lightbox .lightbox__close{position:sticky;top:0;float:right;z-index:2;mar
 @media(prefers-reduced-motion:reduce){.extras-snow{display:none!important}.seasonal-band,.seasonal-band *{animation:none!important;transition:none!important}}
 html[data-maintenance="on"] .seasonal-band,html[data-maintenance="on"] .extras-snow,html[data-maintenance="checking"] .seasonal-band{display:none!important}
 @media print{.seasonal-band,.extras-season,.extras-snow,.extras-event-egg{display:none!important}:root[data-season]{--c-bg:#fff;--c-text:#111;--c-ink:#111;--c-line:#ccc;--c-accent:#222;--c-accent-soft:#fff}}
+
+/* Account for the festive strip when jumping to headings. */
+:root:is([data-season="advent"],[data-season="christmas"],[data-season="countdown"],[data-season="newyear"],[data-season="valentine"],[data-season="easter"],[data-season="birthday"],[data-season="halloween"]){scroll-padding-top:calc(var(--header-height) + 4rem)}
+@supports not (height:100dvh){dialog.lightbox{max-height:calc(100vh - 24px)}dialog.lightbox img{max-height:calc(100vh - 9rem)}}
