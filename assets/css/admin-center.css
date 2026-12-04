@@ -1,0 +1,31 @@
+/* Admin Control Center and public settings. */
+html[data-music-enabled="no"] .music-player{display:none!important}
+html[data-music-enabled="no"] body:has(.music-player){padding-bottom:0}
+.extras-assistant[hidden],.extras-season[hidden]{display:none!important}
+.site-announcement{padding:.65rem max(1rem,env(safe-area-inset-left));background:var(--c-accent-soft);color:var(--c-ink);border-top:1px solid var(--c-line);font-size:.88rem;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.site-announcement[data-style="success"]{background:#e2eee4;color:#204e32}.site-announcement[data-style="notice"]{background:#f9e9c9;color:#65400c}
+:root[data-theme="dark"] .site-announcement[data-style="success"]{background:#263e30;color:#d4efda}:root[data-theme="dark"] .site-announcement[data-style="notice"]{background:#443620;color:#f8e6bf}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .site-announcement[data-style="success"]{background:#263e30;color:#d4efda}:root:not([data-theme="light"]) .site-announcement[data-style="notice"]{background:#443620;color:#f8e6bf}}
+html[data-maintenance="on"] .site-announcement{display:none!important}
+.extras-snow .extras-particle{animation-duration:var(--duration)}
+#maintenance-admin:has(#maint-dashboard:not([hidden])){width:min(96vw,62rem);max-width:calc(100vw - 16px)}
+#maintenance-admin .cc-toolbar{padding:.65rem .8rem;background:var(--c-surface);border:1px solid var(--c-line);border-radius:8px;margin:.75rem 0}
+#maintenance-admin .cc-toolbar p{margin:0;font-size:.86rem;color:var(--c-muted);overflow-wrap:anywhere}
+#maintenance-admin .cc-toolbar .admin-actions{margin:.5rem 0 0}
+#maintenance-admin .cc-panel{min-width:0}
+#maintenance-admin .cc-panel h3{margin:.5rem 0 1rem}
+#maintenance-admin .cc-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.6rem;margin:1rem 0}
+#maintenance-admin .cc-metrics>div{border:1px solid var(--c-line);border-radius:8px;padding:.85rem;display:grid;gap:.3rem;min-width:0}
+#maintenance-admin .cc-metrics small{font-size:.78rem;color:var(--c-muted)}
+#maintenance-admin .cc-metrics strong{font-size:1.1rem;overflow-wrap:anywhere}
+#maintenance-admin .cc-panel input[type="range"]{padding:0;accent-color:var(--c-accent);min-height:44px}
+#maintenance-admin .cc-panel input[type="color"]{width:5rem;min-height:44px;padding:4px}
+#maintenance-admin .cc-panel output{font-size:.85rem;color:var(--c-muted)}
+#maintenance-admin .cc-terminal{background:#17251e;color:#dcece0;border:1px solid #536a58;border-radius:8px;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:34vh;overflow:auto;font: .84rem/1.6 ui-monospace,monospace}
+#maintenance-admin .cc-viewport{width:100%;overflow:auto;background:var(--c-surface);border:1px solid var(--c-line);border-radius:8px;padding:.5rem}
+#maintenance-admin .cc-viewport iframe{display:block;max-width:none;height:440px;background:#fff;border:0}
+#maintenance-admin .cc-game{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:.5rem;max-width:18rem}
+#maintenance-admin .cc-game button{height:64px;background:var(--c-surface);color:var(--c-ink);font-size:1.5rem}
+#maintenance-admin .cc-game .cc-target{background:var(--c-accent);color:var(--c-on-accent)}
+@media(max-width:480px){#maintenance-admin .cc-toolbar button,#maintenance-admin .cc-panel .admin-actions button{flex:1 1 9rem}#maintenance-admin .cc-viewport iframe{height:360px}}
+@media print{.site-announcement{display:none!important}}
