@@ -17,11 +17,11 @@
   },
   "events": [],
   "announcement": {
-    "enabled": true,
-    "start": "2026-12-04",
+    "enabled": false,
+    "start": "",
     "end": "",
-    "text": "Test",
-    "textEn": "Test",
-    "style": "notice"
+    "text": "",
+    "textEn": "",
+    "style": "info"
   }
 }
