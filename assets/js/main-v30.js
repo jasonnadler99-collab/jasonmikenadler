@@ -100,6 +100,11 @@ function initPortfolioPage(){
   var yearElements = document.querySelectorAll("[data-year]");
   for (var i = 0; i < yearElements.length; i++) {
     yearElements[i].textContent = String(new Date().getFullYear());
+    if(yearElements[i].parentElement.classList.contains("site-footer__bottom")){
+      var before=yearElements[i].previousSibling,after=yearElements[i].nextSibling;
+      if(before&&before.nodeType===3)before.nodeValue=before.nodeValue.trimEnd()+"\u00a0";
+      if(after&&after.nodeType===3)after.nodeValue="\u00a0"+after.nodeValue.trimStart();
+    }
   }
 
   /* 4. Bildvergrößerung -------------------------------------------------- */
@@ -237,8 +242,7 @@ initPortfolioPage();
 
 
 
-/* Keep the visible address at the home URL while retaining real page links.
-   History state records the selected document, not a session-wide preference. */
+/* Keep the real document URL in history while navigating without a full reload. */
 (function(){
   "use strict";
   if(!window.fetch||!window.DOMParser||!window.AbortController||!history.pushState)return;
@@ -248,8 +252,7 @@ initPortfolioPage();
   function supported(url){return url.origin===root.origin&&url.pathname.startsWith(root.pathname)&&pages.has(url.pathname.slice(root.pathname.length));}
   function samePage(a,b){function path(u){return u.pathname.replace(/\/index\.html$/,"/");}return path(a)===path(b);}
   function stored(state){try{var u=new URL(state&&state[stateKey],root);return state&&typeof state[stateKey]==="string"&&supported(u)?u:null;}catch(e){return null;}}
-  function visibleURL(){return root.href+(location.hash==="#verwaltung"?"#verwaltung":"");}
-  function store(url,push){var state=Object.assign({},history.state||{});state[stateKey]=url.href;history[push?"pushState":"replaceState"](state,"",visibleURL());}
+  function store(url,push){var state=Object.assign({},history.state||{});state[stateKey]=url.href;history[push?"pushState":"replaceState"](state,"",url.href);}
   function rebase(container,url){
     container.querySelectorAll("[href],[src],[poster],[action]").forEach(function(n){
       ["href","src","poster","action"].forEach(function(attr){
@@ -302,16 +305,9 @@ initPortfolioPage();
   if(!supported(current))return;
   var restore=stored(history.state),initial=new URL(current.href);
   rebase(document,initial);
-  /* Direct links still work, including links opened in a new tab.
-     Reloading a history entry restores its selected page. */
-  if(samePage(initial,root)&&restore&&!samePage(restore,initial)){
-    navigate(restore,false);
-  }else{
-    if(restore&&samePage(restore,initial)&&!initial.hash)current=restore;
-    if(current.hash==="#verwaltung"){current.hash="";} 
-    store(current,false);
-    if(current.hash)scrollToHash(current);
-  }
+  /* The address is authoritative on reload, including old history entries. */
+  store(current,false);
+  if(current.hash&&current.hash!=="#verwaltung")scrollToHash(current);
   document.addEventListener("click",function(event){
     if(event.defaultPrevented||(event.button!==undefined&&event.button!==0)||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     var target=event.target.nodeType===1?event.target:event.target.parentElement;
@@ -327,8 +323,8 @@ initPortfolioPage();
     navigate(url,true);
   },true);
   window.addEventListener("popstate",function(event){
-    var url=stored(event.state);
-    if(!url){if(location.hash==="#verwaltung"){store(current,false);return;}url=new URL(location.href);}
+    var url=new URL(location.href);
+    if(url.hash==="#verwaltung"){current=url;return;}
     if(!supported(url))return;
     if(samePage(url,current)){cancel();current=url;if(location.hash!=="#verwaltung")scrollToHash(url);return;}
     navigate(url,false);
